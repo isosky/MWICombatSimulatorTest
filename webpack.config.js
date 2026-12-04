@@ -25,7 +25,8 @@ module.exports = {
         { from: path.resolve(__dirname, 'index.html'), to: 'index.html' }, // Correctly copy to dist/index.html
         { from: path.resolve(__dirname, 'js'), to: 'js' },
         { from: path.resolve(__dirname, 'locales'), to: 'locales' },
-        { from: path.resolve(__dirname, 'src/assets/drop-items.svg'), to: 'assets/drop-items.svg' }
+        { from: path.resolve(__dirname, 'src/assets/drop-items.svg'), to: 'assets/drop-items.svg' },
+        { from: path.resolve(__dirname, 'docs/test'), to: 'test' }
       ],
     }),
   ],
