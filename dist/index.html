@@ -143,6 +143,17 @@
             margin-top: 4px;
         }
 
+        .nav-external-link {
+            display: block;
+            padding: var(--bs-nav-link-padding-y) var(--bs-nav-link-padding-x);
+            color: var(--bs-link-color);
+            text-decoration: none;
+        }
+
+        .nav-external-link:hover {
+            color: var(--bs-link-hover-color);
+        }
+
         #zoneQuickButtons {
             flex-wrap: wrap;
             overflow-x: visible;
@@ -522,11 +533,11 @@
                     role="tab" aria-controls="player5" aria-selected="false">Player 5</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="https://greasyfork.org/scripts/556755" target="_blank"
+                <a class="nav-external-link" href="https://greasyfork.org/scripts/556755" target="_blank"
                     rel="noopener noreferrer">导入插件链接</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="./test/" target="_blank" rel="noopener noreferrer">测试服链接</a>
+                <a class="nav-external-link" href="./test/" target="_blank" rel="noopener noreferrer">测试服链接</a>
             </li>
         </ul>
         <div class="row pt-3">
