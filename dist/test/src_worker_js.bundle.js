@@ -3097,8 +3097,9 @@ class CombatUtilities {
         } else {
             damageRoll *= (1 + source.combatDetails.combatStats.abilityDamage);
         }
-        if (source.isPlayer && target.isBoss && source.combatDetails.combatStats.smite > 0) {
-            damageRoll *= 1 + source.combatDetails.combatStats.smite;
+        if (source.isPlayer && !target.isPlayer && source.combatDetails.combatStats.smite > 0) {
+            const smiteHpRatio = Math.min(1, target.combatDetails.maxHitpoints / 10000);
+            damageRoll *= 1 + source.combatDetails.combatStats.smite * smiteHpRatio;
         }
         const baseDamageRoll = damageRoll;
         damageRoll *= echoMultiplier;
