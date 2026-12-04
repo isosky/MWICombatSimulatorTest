@@ -144,18 +144,13 @@
         }
 
         #zoneQuickButtons {
-            flex-wrap: wrap;
-            overflow-x: visible;
+            flex-wrap: nowrap;
+            overflow-x: auto;
         }
 
         #zoneQuickButtons .simulation-quick-button {
-            flex: 0 0 36px;
+            flex: 1 0 24px;
             max-width: 36px;
-        }
-
-        #startSimulationModal .modal-dialog {
-            width: calc(100% - 2rem);
-            max-width: 720px;
         }
 
         .simulation-quick-button {
@@ -525,6 +520,9 @@
                 <a class="nav-link" href="https://greasyfork.org/scripts/556755" target="_blank"
                     rel="noopener noreferrer">导入插件链接</a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link" href="./test/" target="_blank" rel="noopener noreferrer">测试服链接</a>
+            </li>
         </ul>
         <div class="row pt-3">
             <div class="col-md-5 player-settings-panel">
@@ -601,7 +599,7 @@
                         <div class="row mb-2">
                             <button id="buttonHouseRoomsModal" class="btn btn-primary" type="button"
                                 data-bs-toggle="modal" data-bs-target="#houseRoomsModal"
-                                data-i18n="housePanel.house">
+                                data-i18n="characterManagement.house">
                                 House Rooms
                             </button>
                         </div>
@@ -2537,7 +2535,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" data-i18n="housePanel.house">House Rooms</h5>
+                    <h5 class="modal-title" data-i18n="characterManagement.house">House Rooms</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
