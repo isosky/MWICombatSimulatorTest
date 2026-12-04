@@ -4,6 +4,8 @@ import combatMonsterDetailMap from "./data/combatMonsterDetailMap.json";
 import Drops from "./drops";
 
 class Monster extends CombatUnit {
+    static difficultyHitpointMultipliers = [1, 1.19, 1.33, 1.42, 1.49, 1.55];
+    static difficultyExperienceMultipliers = [1, 1.5, 2.25, 3.25, 4.5, 6];
 
     difficultyTier = 0;
 
@@ -65,7 +67,7 @@ class Monster extends CombatUnit {
         this.rangedLevel = levelMultiplier * (gameMonster.combatDetails.rangedLevel + levelBonus) * labyrinthScaleFactor;
         this.magicLevel = levelMultiplier * (gameMonster.combatDetails.magicLevel + levelBonus) * labyrinthScaleFactor;
 
-        let expMultiplier = 1.0 + 0.5 * this.difficultyTier;
+        let expMultiplier = Monster.difficultyExperienceMultipliers[this.difficultyTier];
         let expBonus = 5.0 * this.difficultyTier;
 
         this.experience = expMultiplier * (gameMonster.experience + expBonus);
@@ -156,6 +158,11 @@ class Monster extends CombatUnit {
         }
 
         super.updateCombatDetails();
+
+        this.combatDetails.maxHitpoints = Math.floor(
+            this.combatDetails.maxHitpoints
+            * Monster.difficultyHitpointMultipliers[this.difficultyTier]
+        );
     }
 }
 

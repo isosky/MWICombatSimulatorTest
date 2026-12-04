@@ -2427,7 +2427,7 @@ function calcDropMaps(simResult, playerToDisplay, includeRandomDrops = true) {
                     continue;
                 }
 
-                let multiplier = 1.0 + 0.1 * simResult.difficultyTier;
+                let multiplier = 1.0 + 0.2 * simResult.difficultyTier;
                 let dropRate = Math.min(1.0, multiplier * (drop.dropRate + (drop.dropRatePerDifficultyTier ?? 0) * simResult.difficultyTier));
                 if (dropRate <= 0) continue;
 
@@ -2868,6 +2868,18 @@ function formatExpectedDropQuantity(value) {
     return number.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function updateDropInventoryTitles() {
+    document.querySelectorAll(".drop-inventory-tile[data-item-hrid]").forEach((tile) => {
+        const hrid = tile.dataset.itemHrid;
+        const itemName = i18next.t(`itemNames.${hrid}`, {
+            defaultValue: itemDetailMap[hrid]?.name || hrid,
+        });
+        const quantity = formatExpectedDropQuantity(tile.dataset.quantity);
+        tile.title = `${itemName} × ${quantity}`;
+        tile.setAttribute("aria-label", tile.title);
+    });
+}
+
 function createDropInventory(dropMap) {
     const root = document.createElement("div");
     root.className = "drop-inventory";
@@ -2925,9 +2937,10 @@ function createDropInventory(dropMap) {
 
     for (const [hrid, amount] of sortedDrops) {
         const item = itemDetailMap[hrid];
-        const itemName = item?.name || hrid;
+        const itemName = i18next.isInitialized
+            ? i18next.t(`itemNames.${hrid}`, { defaultValue: item?.name || hrid })
+            : item?.name || hrid;
         const quantity = formatExpectedDropQuantity(amount);
-        const fullQuantity = Number(amount).toLocaleString(undefined, { maximumSignificantDigits: 16 });
         const isCharmOrFragment = hrid.endsWith("_charm") || hrid.endsWith("_key_fragment");
         const targetGrid = isCharmOrFragment ? specialGrid : grid;
         const targetList = isCharmOrFragment ? specialList : list;
@@ -2935,7 +2948,7 @@ function createDropInventory(dropMap) {
         const tile = document.createElement("button");
         tile.type = "button";
         tile.className = "drop-inventory-tile";
-        tile.title = `${itemName} × ${fullQuantity}`;
+        tile.title = `${itemName} × ${quantity}`;
         tile.setAttribute("aria-label", tile.title);
         tile.dataset.itemHrid = hrid;
         tile.dataset.quantity = String(amount);
@@ -3711,6 +3724,7 @@ function initSimulationQuickButtons() {
         { value: "/actions/combat/golem_cave", zh: "石", en: "Gl" },
         { value: "/actions/combat/twilight_zone", zh: "暮", en: "Tw" },
         { value: "/actions/combat/infernal_abyss", zh: "地", en: "In" },
+        { value: "/actions/combat/dragon_planet", zh: "龙", en: "Dr" },
     ];
     const dungeonSelections = [
         "/actions/combat/chimerical_den",
@@ -3801,6 +3815,7 @@ function initSimulationQuickButtons() {
                     && !simAllSoloToggle.checked && zoneSelect.value === selection.value)
             );
         }
+
         for (const { button, value } of dungeonButtons) {
             const option = [...dungeonSelect.options].find((candidate) => candidate.value === value);
             button.title = option?.textContent || value;
@@ -3843,6 +3858,7 @@ function initSimulationQuickButtons() {
     i18next.on("languageChanged", () => {
         updateGroupLabels();
         updateButtonStates();
+        updateDropInventoryTitles();
     });
     updateGroupLabels();
     updateButtonStates();

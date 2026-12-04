@@ -144,13 +144,18 @@
         }
 
         #zoneQuickButtons {
-            flex-wrap: nowrap;
-            overflow-x: auto;
+            flex-wrap: wrap;
+            overflow-x: visible;
         }
 
         #zoneQuickButtons .simulation-quick-button {
-            flex: 1 0 24px;
+            flex: 0 0 36px;
             max-width: 36px;
+        }
+
+        #startSimulationModal .modal-dialog {
+            width: calc(100% - 2rem);
+            max-width: 720px;
         }
 
         .simulation-quick-button {
@@ -596,7 +601,7 @@
                         <div class="row mb-2">
                             <button id="buttonHouseRoomsModal" class="btn btn-primary" type="button"
                                 data-bs-toggle="modal" data-bs-target="#houseRoomsModal"
-                                data-i18n="characterManagement.house">
+                                data-i18n="housePanel.house">
                                 House Rooms
                             </button>
                         </div>
@@ -2532,7 +2537,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" data-i18n="characterManagement.house">House Rooms</h5>
+                    <h5 class="modal-title" data-i18n="housePanel.house">House Rooms</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">

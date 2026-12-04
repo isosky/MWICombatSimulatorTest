@@ -1,4 +1,16 @@
 class CombatUnit {
+    static earlyInitialCastAbilityHrids = new Set([
+        "/abilities/critical_aura",
+        "/abilities/fierce_aura",
+        "/abilities/frenzy",
+        "/abilities/guardian_aura",
+        "/abilities/invincible",
+        "/abilities/mystic_aura",
+        "/abilities/promote",
+        "/abilities/revive",
+        "/abilities/speed_aura",
+    ]);
+
     isPlayer;
     isStunned = false;
     stunExpireTime = null;
@@ -6,6 +18,7 @@ class CombatUnit {
     blindExpireTime = null;
     isSilenced = false;
     silenceExpireTime = null;
+    isCharging = false;
 
     isOutOfMana = false;
 
@@ -65,6 +78,7 @@ class CombatUnit {
         totalWaterResistance: 0.4,
         totalNatureResistance: 0.4,
         totalFireResistance: 0.4,
+        totalOverallResistance: 0.4,
         abilityHaste: 0,
         tenacity: 0,
         totalThreat: 100,
@@ -355,6 +369,15 @@ class CombatUnit {
             this.combatDetails.totalFireResistance += baseFireResistance * boost.ratioBoost;
         }
 
+        this.combatDetails.totalOverallResistance = (
+            this.combatDetails.totalArmor
+            + (
+                this.combatDetails.totalWaterResistance
+                + this.combatDetails.totalNatureResistance
+                + this.combatDetails.totalFireResistance
+            ) / 3
+        ) / 2;
+
         let hpRegenBoosts = this.getBuffBoost("/buff_types/hp_regen");
         this.combatDetails.combatStats.hpRegenPer10 += this.combatDetails.combatStats.hpRegenPer10 * hpRegenBoosts.ratioBoost;
         this.combatDetails.combatStats.hpRegenPer10 += hpRegenBoosts.flatBoost;
@@ -520,6 +543,7 @@ class CombatUnit {
         this.silenceExpireTime = null;
         this.isBlinded = false;
         this.blindExpireTime = null;
+        this.isCharging = false;
         this.combatDetails.combatStats.damageTaken =
             (this.combatDetails.equipmentStats?.damageTaken ?? 0) +
             (this.combatDetails.talismanStats?.damageTaken ?? 0);
@@ -591,7 +615,10 @@ class CombatUnit {
                     if (haste > 0) {
                         cooldownDuration = cooldownDuration * 100 / (100 + haste);
                     }
-                    ability.lastUsed = currentTime - Math.floor(cooldownDuration * 0.5) + Math.floor(Math.random() * cooldownDuration * 0.5);
+                    const elapsedCooldownRatio = CombatUnit.earlyInitialCastAbilityHrids.has(ability.hrid)
+                        ? 0.6 + Math.random() * 0.3
+                        : 0.3 + Math.random() * 0.4;
+                    ability.lastUsed = currentTime - Math.floor(cooldownDuration * elapsedCooldownRatio);
                 }
             });
     }

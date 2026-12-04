@@ -208,7 +208,7 @@ onmessage = async function (event) {
                 this.postMessage({ type: "simulation_result", simResult: simResult });
             } catch (e) {
                 console.log(e);
-                this.postMessage({ type: "simulation_error", error: e });
+                this.postMessage({ type: "simulation_error", error: e.stack || e.toString() });
             }
             break;
     }

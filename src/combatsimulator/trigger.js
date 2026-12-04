@@ -45,6 +45,9 @@ class Trigger {
         let dependency;
         switch (this.dependencyHrid) {
             case "/combat_trigger_dependencies/all_allies":
+                if (!friendlies) {
+                    return false;
+                }
                 dependency = friendlies;
                 break;
             case "/combat_trigger_dependencies/all_enemies":
@@ -155,6 +158,10 @@ class Trigger {
                 return source.isBlinded || source.blindExpireTime == currentTime;
             case "/combat_trigger_conditions/silence_status":
                 return source.isSilenced || source.silenceExpireTime == currentTime;
+            case "/combat_trigger_conditions/charging_status":
+                return source.isCharging;
+            case "/combat_trigger_conditions/boss_status":
+                return source.isBoss;
             default:
                 throw new Error("Unknown conditionHrid in trigger: " + this.conditionHrid);
         }
