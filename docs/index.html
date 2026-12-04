@@ -136,6 +136,45 @@
             white-space: nowrap;
         }
 
+        .talisman-modifier-info {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 6px;
+            color: #0d6efd;
+            cursor: help;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        body.dark-mode #talismanModifierTable {
+            --bs-table-bg: transparent;
+            --bs-table-color: #f0f0f0;
+            border-color: #666;
+        }
+
+        body.dark-mode #talismanModifierTable .form-select,
+        body.dark-mode #talismanModifierTable .form-select:focus {
+            background-color: #343a40;
+            color: #f0f0f0;
+            border-color: #777;
+        }
+
+        body.dark-mode #talismanModifierTable .form-select option {
+            background-color: #343a40;
+            color: #f0f0f0;
+        }
+
+        body.dark-mode #talismanModifierTable td,
+        body.dark-mode #talismanModifierTable th {
+            border-color: #555;
+            color: #f0f0f0;
+        }
+
+        body.dark-mode .talisman-modifier-info {
+            color: #7db7ff;
+        }
+
         .simulation-quick-button-group {
             display: flex;
             flex-wrap: wrap;
@@ -2591,6 +2630,7 @@
         integrity="sha512-Y51n9mtKTVBh3Jbx5pZSJNDDMyY+yGe77DGtBPzRlgsf/YLCh13kSZ3JmfHGzYFCmOndraf0sQgfM654b7dJ3w=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="bundle.js" type="module"></script>
+    <script src="js/talismanTooltips.js"></script>
     <div class="modal fade" id="talismanPoolModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content">
