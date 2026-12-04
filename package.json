@@ -8,7 +8,7 @@
         "build": "webpack",
         "test:performance": "node --test tests/performanceOptimizations.test.cjs",
         "watch": "webpack --watch",
-        "start": "webpack serve --mode development --open"
+        "start": "webpack serve --mode development --env stable-main --open"
     },
     "repository": {
         "type": "git",
