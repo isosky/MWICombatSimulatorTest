@@ -185,7 +185,9 @@ class CombatUtilities {
                 + overallResistanceDamageRatioFlat
             );
 
-        if (!abilityEffect) {
+        if (combatStyle == "/combat_styles/dragonbreath") {
+            sourceMinDamage = sourceMaxDamage * 0.5;
+        } else if (!abilityEffect) {
             const consistency = Math.min(1, Math.max(0, source.combatDetails.combatStats.consistency));
             sourceMinDamage = Math.max(sourceMinDamage, sourceMaxDamage * consistency);
         }
