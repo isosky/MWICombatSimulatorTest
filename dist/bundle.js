@@ -9252,6 +9252,11 @@ function loadEquipmentSetIntoUI(equipmentSet) {
         levelInput.value = equipmentSet.levels[skill] ?? 1;
     });
 
+    ["force", "tempo", "spirit"].forEach((skill) => {
+        document.getElementById("inputLevel_" + skill).value =
+            Number(equipmentSet.guildShrine?.[skill]) || 0;
+    });
+
     ["head", "body", "legs", "feet", "hands", "weapon", "off_hand", "pouch", "neck", "earrings", "ring", "back", "charm", "belt"].forEach((type) => {
         let equipmentSelect = document.getElementById("selectEquipment_" + type);
         let enhancementLevelInput = document.getElementById("inputEquipmentEnhancementLevel_" + type);
