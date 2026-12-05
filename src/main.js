@@ -1306,32 +1306,6 @@ function initAbilitiesSection() {
         selectElement.addEventListener("change", abilitySelectHandler);
     }
 
-    document.getElementById('abilityOrderSwitch').addEventListener('change', function () {
-        const gear = document.getElementById('gearLabel');
-        const arrow = document.getElementById('arrowLabel');
-
-        if (this.checked) {
-            gear.classList.remove('text-primary', 'fw-bold');
-            gear.classList.add('text-secondary');
-
-            arrow.classList.remove('text-secondary');
-            arrow.classList.add('text-primary', 'fw-bold');
-        } else {
-            gear.classList.remove('text-secondary');
-            gear.classList.add('text-primary', 'fw-bold');
-
-            arrow.classList.remove('text-primary', 'fw-bold');
-            arrow.classList.add('text-secondary');
-        }
-
-        for (let i = 0; i < 5; i++) {
-            let triggerButton = document.getElementById("buttonAbilityTrigger_" + i);
-            triggerButton.parentElement.style.display = this.checked ? 'none' : 'block';
-            let moveButton = document.getElementById("selectAbilityMoveUp_" + i);
-            moveButton.parentElement.style.display = this.checked ? 'block' : 'none';
-        }
-    });
-
 }
 
 function abilitySelectHandler() {
@@ -1360,7 +1334,11 @@ function updateAbilityUI() {
         inputElement.disabled = player.intelligenceLevel < abilitySlotsLevelRequirementList[i + 1];
         triggerButton.disabled = player.intelligenceLevel < abilitySlotsLevelRequirementList[i + 1] || !abilities[i];
         let moveUpButton = document.getElementById("selectAbilityMoveUp_" + i);
+        let moveDownButton = document.getElementById("selectAbilityMoveDown_" + i);
         moveUpButton.onclick = () => swapAbilityOrder(i, -1);
+        moveDownButton.onclick = () => swapAbilityOrder(i, 1);
+        moveUpButton.disabled = i === 0 || selectElement.disabled || !abilities[i];
+        moveDownButton.disabled = i === 4 || selectElement.disabled || !abilities[i];
     }
 }
 
@@ -1383,6 +1361,11 @@ function swapAbilityOrder(abilityIndex, step) {
 
     abilitySelect.value = document.getElementById("selectAbility_" + (swapIndex)).value;
     document.getElementById("selectAbility_" + swapIndex).value = abilities[swapIndex];
+
+    for (const [index, value] of abilities.entries()) {
+        triggerMap[value] ??= structuredClone(abilityDetailMap[value]?.defaultCombatTriggers ?? []);
+        document.getElementById("selectAbility_" + index).value = value;
+    }
 
     updateAbilityState();
     updateAbilityUI();
@@ -5591,7 +5574,7 @@ async function fetchPrices() {
     try {
 
         let btn = document.querySelector('#buttonGetPrices');
-        btn.style.backgroundColor = 'green';
+        if (btn) btn.style.backgroundColor = 'green';
 
         const pricesJson = await response.json();
 
@@ -5651,9 +5634,12 @@ async function fetchPrices() {
     }
 }
 
-document.getElementById("buttonGetPrices").onclick = async () => {
-    await fetchPrices();
-};
+const getPricesButton = document.getElementById("buttonGetPrices");
+if (getPricesButton) {
+    getPricesButton.onclick = async () => {
+        await fetchPrices();
+    };
+}
 
 document.addEventListener("input", (e) => {
     let element = e.target;

@@ -5687,32 +5687,6 @@ function initAbilitiesSection() {
         selectElement.addEventListener("change", abilitySelectHandler);
     }
 
-    document.getElementById('abilityOrderSwitch').addEventListener('change', function () {
-        const gear = document.getElementById('gearLabel');
-        const arrow = document.getElementById('arrowLabel');
-
-        if (this.checked) {
-            gear.classList.remove('text-primary', 'fw-bold');
-            gear.classList.add('text-secondary');
-
-            arrow.classList.remove('text-secondary');
-            arrow.classList.add('text-primary', 'fw-bold');
-        } else {
-            gear.classList.remove('text-secondary');
-            gear.classList.add('text-primary', 'fw-bold');
-
-            arrow.classList.remove('text-primary', 'fw-bold');
-            arrow.classList.add('text-secondary');
-        }
-
-        for (let i = 0; i < 5; i++) {
-            let triggerButton = document.getElementById("buttonAbilityTrigger_" + i);
-            triggerButton.parentElement.style.display = this.checked ? 'none' : 'block';
-            let moveButton = document.getElementById("selectAbilityMoveUp_" + i);
-            moveButton.parentElement.style.display = this.checked ? 'block' : 'none';
-        }
-    });
-
 }
 
 function abilitySelectHandler() {
@@ -5741,7 +5715,11 @@ function updateAbilityUI() {
         inputElement.disabled = player.intelligenceLevel < _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_12__[i + 1];
         triggerButton.disabled = player.intelligenceLevel < _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_12__[i + 1] || !main_abilities[i];
         let moveUpButton = document.getElementById("selectAbilityMoveUp_" + i);
+        let moveDownButton = document.getElementById("selectAbilityMoveDown_" + i);
         moveUpButton.onclick = () => swapAbilityOrder(i, -1);
+        moveDownButton.onclick = () => swapAbilityOrder(i, 1);
+        moveUpButton.disabled = i === 0 || selectElement.disabled;
+        moveDownButton.disabled = i === 4 || selectElement.disabled;
     }
 }
 
@@ -5764,6 +5742,11 @@ function swapAbilityOrder(abilityIndex, step) {
 
     abilitySelect.value = document.getElementById("selectAbility_" + (swapIndex)).value;
     document.getElementById("selectAbility_" + swapIndex).value = main_abilities[swapIndex];
+
+    for (const [index, value] of main_abilities.entries()) {
+        triggerMap[value] ??= structuredClone(_combatsimulator_data_abilityDetailMap_json__WEBPACK_IMPORTED_MODULE_2__[value]?.defaultCombatTriggers ?? []);
+        document.getElementById("selectAbility_" + index).value = value;
+    }
 
     updateAbilityState();
     updateAbilityUI();
@@ -9197,6 +9180,11 @@ function loadEquipmentSetIntoUI(equipmentSet) {
         levelInput.value = equipmentSet.levels[skill] ?? 1;
     });
 
+    ["force", "tempo", "spirit"].forEach((skill) => {
+        document.getElementById("inputLevel_" + skill).value =
+            Number(equipmentSet.guildShrine?.[skill]) || 0;
+    });
+
     ["head", "body", "legs", "feet", "hands", "weapon", "off_hand", "pouch", "neck", "earrings", "ring", "back", "charm", "belt"].forEach((type) => {
         let equipmentSelect = document.getElementById("selectEquipment_" + type);
         let enhancementLevelInput = document.getElementById("inputEquipmentEnhancementLevel_" + type);
@@ -9951,7 +9939,7 @@ async function fetchPrices() {
     try {
 
         let btn = document.querySelector('#buttonGetPrices');
-        btn.style.backgroundColor = 'green';
+        if (btn) btn.style.backgroundColor = 'green';
 
         const pricesJson = await response.json();
 
@@ -10011,9 +9999,12 @@ async function fetchPrices() {
     }
 }
 
-document.getElementById("buttonGetPrices").onclick = async () => {
-    await fetchPrices();
-};
+const getPricesButton = document.getElementById("buttonGetPrices");
+if (getPricesButton) {
+    getPricesButton.onclick = async () => {
+        await fetchPrices();
+    };
+}
 
 document.addEventListener("input", (e) => {
     let element = e.target;
