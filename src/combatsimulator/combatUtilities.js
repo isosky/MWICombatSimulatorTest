@@ -83,9 +83,9 @@ class CombatUtilities {
                 targetEvasionRating = target.combatDetails.magicEvasionRating;
                 break;
             case "/combat_styles/dragonbreath":
-                sourceAccuracyRating = 10 + source.combatDetails.attackLevel;
-                sourceAutoAttackMaxDamage = 10 + source.combatDetails.attackLevel;
-                targetEvasionRating = 10 + target.combatDetails.defenseLevel;
+                sourceAccuracyRating = source.combatDetails.dragonbreathAccuracyRating;
+                sourceAutoAttackMaxDamage = source.combatDetails.dragonbreathMaxDamage;
+                targetEvasionRating = target.combatDetails.dragonbreathEvasionRating;
                 break;
             default:
                 throw new Error("Unknown combat style: " + combatStyle);
@@ -137,7 +137,8 @@ class CombatUtilities {
                 thornType = "elementalThorns";
                 break;
             case "/damage_types/dragonbreath":
-                targetResistance = target.combatDetails.totalOverallResistance;
+                targetResistance = target.combatDetails.totalOverallResistance
+                    + target.combatDetails.combatStats.dragonbreathResistance;
                 break;
             default:
                 throw new Error("Unknown damage type: " + damageType);
@@ -239,18 +240,6 @@ class CombatUtilities {
             if (penetratedTargetResistance < 0) {
                 targetDamageTakenRatio = (100 - penetratedTargetResistance) / 100;
             }
-            if (damageType == "/damage_types/dragonbreath") {
-                const dragonScaleResistance = target.getBuffBoost(
-                    "/buff_types/dragonbreath_resistance"
-                );
-                const effectiveResistance = target.combatDetails.totalOverallResistance
-                    + dragonScaleResistance.flatBoost;
-                targetDamageTakenRatio = 100 / (100 + effectiveResistance);
-                if (effectiveResistance < 0) {
-                    targetDamageTakenRatio = (100 - effectiveResistance) / 100;
-                }
-            }
-
             const mitigatedBaseDamage = Math.ceil(targetDamageTakenRatio * baseDamageRoll);
             const mitigatedDamage = Math.ceil(targetDamageTakenRatio * damageRoll);
             const storedOverkillDamage = Math.max(0, source.storedOverkillDamage ?? 0);

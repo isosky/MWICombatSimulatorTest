@@ -500,21 +500,21 @@ class CombatSimulator extends EventTarget {
         }
     }
 
-    applyExposeOnAttack(source, target, didHit) {
+    applyExposeOnAttack(source, target) {
         const provokeExpose = target.combatBuffs["/buff_uniques/provoke_expose"];
-        if (!didHit || !provokeExpose || target.combatDetails.currentHitpoints <= 0) {
+        if (!provokeExpose) {
             return;
         }
 
         const ratioBoost = -Math.min(
             provokeExpose.ratioBoostCap ?? Infinity,
             provokeExpose.ratioBoost
-                * target.combatDetails.totalOverallResistance
+                * Math.max(0, target.combatDetails.totalOverallResistance)
                 / 100
         );
         const duration = 6000000000;
         const buffs = ["armor", "water_resistance", "nature_resistance", "fire_resistance"].map((type) => ({
-            uniqueHrid: `/buff_uniques/provoke_expose_${type}`,
+            uniqueHrid: `/buff_uniques/provoke_exposed_${type}`,
             typeHrid: `/buff_types/${type}`,
             ratioBoost,
             flatBoost: 0,
@@ -562,7 +562,7 @@ class CombatSimulator extends EventTarget {
             }
 
             let attackResult = CombatUtilities.processAttack(source, target);
-            this.applyExposeOnAttack(source, target, attackResult.didHit);
+            this.applyExposeOnAttack(source, target);
             this.applyFortifyFromAttack(source, target);
             if (this.zone?.isDungeon && target.isPlayer && attackResult.didHit && attackResult.damageDone > 0) {
                 const log = this.generateCombatLog(source, "autoAttack", target, attackResult);
@@ -1406,9 +1406,6 @@ class CombatSimulator extends EventTarget {
         }
 
         for (const buff of abilityEffect.buffs) {
-            if (buff.isPerDamageDealt && damageDealt <= 0) {
-                continue;
-            }
             let appliedBuff = buff;
             if (buff.isPerDamageDealt) {
                 appliedBuff = structuredClone(buff);
@@ -1457,7 +1454,7 @@ class CombatSimulator extends EventTarget {
                 let tempSource = parryTarget;
 
                 let attackResult = CombatUtilities.processAttack(tempSource, tempTarget);
-                this.applyExposeOnAttack(tempSource, tempTarget, attackResult.didHit);
+                this.applyExposeOnAttack(tempSource, tempTarget);
                 this.applyFortifyFromAttack(tempSource, tempTarget);
 
                 this.simResult.addAttack(
@@ -1531,7 +1528,7 @@ class CombatSimulator extends EventTarget {
 
                 let attackResult = CombatUtilities.processAttack(source, target, abilityEffect, echoMultiplier);
                 damageDealt += attackResult.damageDone;
-                this.applyExposeOnAttack(source, target, attackResult.didHit);
+                this.applyExposeOnAttack(source, target);
                 this.applyFortifyFromAttack(source, target);
 
                 if (this.zone?.isDungeon && target.isPlayer && attackResult.didHit && attackResult.damageDone > 0) {

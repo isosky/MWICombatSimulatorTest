@@ -165,10 +165,9 @@ test("dragonbreath reduces damage with overall resistance plus dragon scale coff
     target.defenseLevel = 100;
     target.combatDetails.defenseLevel = 100;
     target.combatDetails.totalOverallResistance = 100;
+    target.combatDetails.combatStats.dragonbreathResistance = 300;
+    target.combatDetails.dragonbreathEvasionRating = 110;
     target.combatDetails.currentHitpoints = 10000;
-    target.getBuffBoost = (type) => type === "/buff_types/dragonbreath_resistance"
-        ? { ratioBoost: 0, flatBoost: 300 }
-        : { ratioBoost: 0, flatBoost: 0 };
 
     const abilityEffect = {
         combatStyleHrid: "/combat_styles/dragonbreath",
@@ -192,6 +191,119 @@ test("dragonbreath reduces damage with overall resistance plus dragon scale coff
         simulator.CombatUtilities.randomInt = originalRandomInt;
         Math.random = originalRandom;
     }
+});
+
+test("dragonbreath attributes include accuracy damage evasion and fury buffs", () => {
+    const unit = new simulator.CombatUnit();
+    unit.attackLevel = 100;
+    unit.defenseLevel = 100;
+    unit.combatBuffs = {
+        accuracy: { uniqueHrid: "accuracy", typeHrid: "/buff_types/accuracy", ratioBoost: 0.1, flatBoost: 0 },
+        furyAccuracy: { uniqueHrid: "furyAccuracy", typeHrid: "/buff_types/fury_accuracy", ratioBoost: 0.2, flatBoost: 0 },
+        damage: { uniqueHrid: "damage", typeHrid: "/buff_types/damage", ratioBoost: 0.3, flatBoost: 0 },
+        furyDamage: { uniqueHrid: "furyDamage", typeHrid: "/buff_types/fury_damage", ratioBoost: 0.15, flatBoost: 0 },
+        evasion: { uniqueHrid: "evasion", typeHrid: "/buff_types/evasion", ratioBoost: 0.2, flatBoost: 5 },
+    };
+
+    unit.updateCombatDetails();
+
+    assert.ok(Math.abs(unit.combatDetails.dragonbreathAccuracyRating - 145.2) < 1e-10);
+    assert.ok(Math.abs(unit.combatDetails.dragonbreathMaxDamage - 164.45) < 1e-10);
+    assert.ok(Math.abs(unit.combatDetails.dragonbreathEvasionRating - 137) < 1e-10);
+});
+
+test("dragonbreath damage keeps its developer-confirmed half-to-full roll range", () => {
+    const source = new simulator.CombatUnit();
+    source.combatDetails.dragonbreathAccuracyRating = 110;
+    source.combatDetails.dragonbreathMaxDamage = 110;
+    source.combatDetails.currentHitpoints = 10000;
+    const target = new simulator.CombatUnit();
+    target.combatDetails.dragonbreathEvasionRating = 1;
+    target.combatDetails.totalOverallResistance = 0;
+    target.combatDetails.combatStats.dragonbreathResistance = 0;
+    target.combatDetails.currentHitpoints = 10000;
+    const abilityEffect = {
+        combatStyleHrid: "/combat_styles/dragonbreath",
+        damageType: "/damage_types/dragonbreath",
+        damageFlat: 0,
+        damageRatio: 4,
+        armorDamageRatio: 0,
+        overallResistanceDamageRatio: 0,
+        bonusAccuracyRatio: 0,
+        hpDrainRatio: 0,
+    };
+    const originalRandomInt = simulator.CombatUtilities.randomInt;
+    const originalRandom = Math.random;
+    let damageRange;
+    simulator.CombatUtilities.randomInt = (min, max) => {
+        damageRange = [min, max];
+        return max;
+    };
+    Math.random = () => 0;
+    try {
+        simulator.CombatUtilities.processAttack(source, target, abilityEffect);
+        assert.deepEqual(damageRange, [220, 440]);
+    } finally {
+        simulator.CombatUtilities.randomInt = originalRandomInt;
+        Math.random = originalRandom;
+    }
+});
+
+test("dragonbreath resistance is rebuilt instead of accumulating across recalculations", () => {
+    const target = new simulator.CombatUnit();
+    target.combatBuffs["/buff_uniques/dragon_scale_coffee"] = {
+        uniqueHrid: "/buff_uniques/dragon_scale_coffee",
+        typeHrid: "/buff_types/dragonbreath_resistance",
+        ratioBoost: 0,
+        flatBoost: 300,
+    };
+
+    target.updateCombatDetails();
+    target.updateCombatDetails();
+
+    assert.equal(target.combatDetails.combatStats.dragonbreathResistance, 300);
+});
+
+test("provoke expose applies after an enemy attack attempt even when it misses", () => {
+    const attacker = new simulator.CombatUnit();
+    const defender = new simulator.CombatUnit();
+    attacker.hrid = "attacker";
+    defender.hrid = "defender";
+    defender.combatDetails.totalOverallResistance = 1000;
+    defender.combatBuffs["/buff_uniques/provoke_expose"] = {
+        uniqueHrid: "/buff_uniques/provoke_expose",
+        typeHrid: "/buff_types/expose",
+        ratioBoost: 0.1,
+        ratioBoostCap: 0.5,
+        flatBoost: 0,
+    };
+    const combat = new simulator.CombatSimulator([defender], null, null);
+
+    combat.applyExposeOnAttack(attacker, defender);
+
+    assert.equal(attacker.combatBuffs["/buff_uniques/provoke_exposed_armor"].ratioBoost, -0.5);
+    assert.equal(attacker.combatBuffs["/buff_uniques/provoke_exposed_armor"].duration, 6e9);
+});
+
+test("shield bash zero-damage buffs follow the test-server implementation", () => {
+    const player = new simulator.CombatUnit();
+    const combat = new simulator.CombatSimulator([player], null, null);
+    const buffEffect = {
+        targetType: "self",
+        effectType: "/ability_effect_types/buff",
+        buffs: [{
+            uniqueHrid: "/buff_uniques/shield_bash_armor",
+            typeHrid: "/buff_types/armor",
+            ratioBoost: 0,
+            flatBoost: 0.2,
+            isPerDamageDealt: true,
+            duration: 10e9,
+        }],
+    };
+
+    combat.processAbilityBuffEffect(player, { hrid: "/abilities/shield_bash" }, buffEffect, 0);
+
+    assert.equal(player.combatBuffs["/buff_uniques/shield_bash_armor"].flatBoost, 0);
 });
 
 test("fortify triggers on enemy attack attempts and retaliation attempts, but not lethal targets", () => {

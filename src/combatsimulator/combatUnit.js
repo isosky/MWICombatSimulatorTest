@@ -63,16 +63,19 @@ class CombatUnit {
         smashAccuracyRating: 11,
         rangedAccuracyRating: 11,
         magicAccuracyRating: 11,
+        dragonbreathAccuracyRating: 11,
         stabMaxDamage: 11,
         slashMaxDamage: 11,
         smashMaxDamage: 11,
         rangedMaxDamage: 11,
         magicMaxDamage: 11,
+        dragonbreathMaxDamage: 11,
         stabEvasionRating: 11,
         slashEvasionRating: 11,
         smashEvasionRating: 11,
         rangedEvasionRating: 11,
         magicEvasionRating: 11,
+        dragonbreathEvasionRating: 11,
         defensiveMaxDamage: 0,
         totalArmor: 0.2,
         totalWaterResistance: 0.4,
@@ -167,6 +170,7 @@ class CombatUnit {
             rangedExperience: 0,
             magicExperience: 0,
             retaliation: 0,
+            dragonbreathResistance: 0,
             maxHitpointsRatio: 0,
             maxManapointsRatio: 0,
         },
@@ -239,6 +243,22 @@ class CombatUnit {
         let accuracyRatioBoost = this.getBuffBoost("/buff_types/accuracy").ratioBoost;
         let damageRatioBoost = this.getBuffBoost("/buff_types/damage").ratioBoost;
 
+        let evasionBoosts = this.getBuffBoosts("/buff_types/evasion");
+        this.combatDetails.dragonbreathAccuracyRating =
+            (10 + this.combatDetails.attackLevel) *
+            (1 + accuracyRatioBoost) *
+            (1 + accuracyRatioBoostFromFury);
+        this.combatDetails.dragonbreathMaxDamage =
+            (10 + this.combatDetails.attackLevel) *
+            (1 + damageRatioBoost) *
+            (1 + damageRatioBoostFromFury);
+        let baseDragonbreathEvasion = 10 + this.combatDetails.defenseLevel;
+        this.combatDetails.dragonbreathEvasionRating = baseDragonbreathEvasion;
+        for (const boost of evasionBoosts) {
+            this.combatDetails.dragonbreathEvasionRating += boost.flatBoost;
+            this.combatDetails.dragonbreathEvasionRating += baseDragonbreathEvasion * boost.ratioBoost;
+        }
+
         ["stab", "slash", "smash"].forEach((style) => {
             this.combatDetails[style + "AccuracyRating"] =
                 (10 + this.combatDetails.attackLevel) *
@@ -252,7 +272,6 @@ class CombatUnit {
                 (1 + damageRatioBoostFromFury);
             let baseEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats[style + "Evasion"]);
             this.combatDetails[style + "EvasionRating"] = baseEvasion;
-            let evasionBoosts = this.getBuffBoosts("/buff_types/evasion");
             for (const boost of evasionBoosts) {
                 this.combatDetails[style + "EvasionRating"] += boost.flatBoost;
                 this.combatDetails[style + "EvasionRating"] += baseEvasion * boost.ratioBoost;
@@ -283,7 +302,6 @@ class CombatUnit {
 
         let baseRangedEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats.rangedEvasion);
         this.combatDetails.rangedEvasionRating = baseRangedEvasion;
-        let evasionBoosts = this.getBuffBoosts("/buff_types/evasion");
         for (const boost of evasionBoosts) {
             this.combatDetails.rangedEvasionRating += boost.flatBoost;
             this.combatDetails.rangedEvasionRating += baseRangedEvasion * boost.ratioBoost;
@@ -377,6 +395,8 @@ class CombatUnit {
                 + this.combatDetails.totalFireResistance
             ) / 3
         ) / 2;
+        this.combatDetails.combatStats.dragonbreathResistance =
+            this.getBuffBoost("/buff_types/dragonbreath_resistance").flatBoost;
 
         let hpRegenBoosts = this.getBuffBoost("/buff_types/hp_regen");
         this.combatDetails.combatStats.hpRegenPer10 += this.combatDetails.combatStats.hpRegenPer10 * hpRegenBoosts.ratioBoost;
