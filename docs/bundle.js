@@ -7232,6 +7232,18 @@ function formatExpectedDropQuantity(value) {
     return number.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function updateDropInventoryTitles() {
+    document.querySelectorAll(".drop-inventory-tile[data-item-hrid]").forEach((tile) => {
+        const hrid = tile.dataset.itemHrid;
+        const itemName = i18next.t(`itemNames.${hrid}`, {
+            defaultValue: _combatsimulator_data_itemDetailMap_json__WEBPACK_IMPORTED_MODULE_3__[hrid]?.name || hrid,
+        });
+        const quantity = formatExpectedDropQuantity(tile.dataset.quantity);
+        tile.title = `${itemName} × ${quantity}`;
+        tile.setAttribute("aria-label", tile.title);
+    });
+}
+
 function createDropInventory(dropMap) {
     const root = document.createElement("div");
     root.className = "drop-inventory";
@@ -7289,9 +7301,10 @@ function createDropInventory(dropMap) {
 
     for (const [hrid, amount] of sortedDrops) {
         const item = _combatsimulator_data_itemDetailMap_json__WEBPACK_IMPORTED_MODULE_3__[hrid];
-        const itemName = item?.name || hrid;
+        const itemName = i18next.isInitialized
+            ? i18next.t(`itemNames.${hrid}`, { defaultValue: item?.name || hrid })
+            : item?.name || hrid;
         const quantity = formatExpectedDropQuantity(amount);
-        const fullQuantity = Number(amount).toLocaleString(undefined, { maximumSignificantDigits: 16 });
         const isCharmOrFragment = hrid.endsWith("_charm") || hrid.endsWith("_key_fragment");
         const targetGrid = isCharmOrFragment ? specialGrid : grid;
         const targetList = isCharmOrFragment ? specialList : list;
@@ -7299,7 +7312,7 @@ function createDropInventory(dropMap) {
         const tile = document.createElement("button");
         tile.type = "button";
         tile.className = "drop-inventory-tile";
-        tile.title = `${itemName} × ${fullQuantity}`;
+        tile.title = `${itemName} × ${quantity}`;
         tile.setAttribute("aria-label", tile.title);
         tile.dataset.itemHrid = hrid;
         tile.dataset.quantity = String(amount);
@@ -8207,6 +8220,7 @@ function initSimulationQuickButtons() {
     i18next.on("languageChanged", () => {
         updateGroupLabels();
         updateButtonStates();
+        updateDropInventoryTitles();
     });
     updateGroupLabels();
     updateButtonStates();
