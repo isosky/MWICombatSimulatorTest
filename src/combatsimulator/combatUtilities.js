@@ -245,7 +245,10 @@ class CombatUtilities {
                 );
                 const effectiveResistance = target.combatDetails.totalOverallResistance
                     + dragonScaleResistance.flatBoost;
-                targetDamageTakenRatio = effectiveResistance / (100 + effectiveResistance);
+                targetDamageTakenRatio = 100 / (100 + effectiveResistance);
+                if (effectiveResistance < 0) {
+                    targetDamageTakenRatio = (100 - effectiveResistance) / 100;
+                }
             }
 
             const mitigatedBaseDamage = Math.ceil(targetDamageTakenRatio * baseDamageRoll);

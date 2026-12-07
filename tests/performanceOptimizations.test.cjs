@@ -151,7 +151,7 @@ test("fortify uses the highest active grade and refreshes up to three defense st
     assert.equal(player.combatDetails.totalArmor, base[0]);
 });
 
-test("dragonbreath uses overall resistance plus dragon scale coffee resistance", () => {
+test("dragonbreath reduces damage with overall resistance plus dragon scale coffee resistance", () => {
     const source = new simulator.CombatUnit();
     source.hrid = "dragon";
     source.attackLevel = 100;
@@ -187,7 +187,7 @@ test("dragonbreath uses overall resistance plus dragon scale coffee resistance",
     try {
         const result = simulator.CombatUtilities.processAttack(source, target, abilityEffect);
         assert.equal(result.didHit, true);
-        assert.equal(result.damageDone, 80);
+        assert.equal(result.damageDone, 20);
     } finally {
         simulator.CombatUtilities.randomInt = originalRandomInt;
         Math.random = originalRandom;
