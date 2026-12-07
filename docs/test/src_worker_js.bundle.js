@@ -847,21 +847,21 @@ class CombatSimulator extends EventTarget {
         }
     }
 
-    applyExposeOnAttack(source, target, didHit) {
+    applyExposeOnAttack(source, target) {
         const provokeExpose = target.combatBuffs["/buff_uniques/provoke_expose"];
-        if (!didHit || !provokeExpose || target.combatDetails.currentHitpoints <= 0) {
+        if (!provokeExpose) {
             return;
         }
 
         const ratioBoost = -Math.min(
             provokeExpose.ratioBoostCap ?? Infinity,
             provokeExpose.ratioBoost
-                * target.combatDetails.totalOverallResistance
+                * Math.max(0, target.combatDetails.totalOverallResistance)
                 / 100
         );
         const duration = 6000000000;
         const buffs = ["armor", "water_resistance", "nature_resistance", "fire_resistance"].map((type) => ({
-            uniqueHrid: `/buff_uniques/provoke_expose_${type}`,
+            uniqueHrid: `/buff_uniques/provoke_exposed_${type}`,
             typeHrid: `/buff_types/${type}`,
             ratioBoost,
             flatBoost: 0,
@@ -909,7 +909,7 @@ class CombatSimulator extends EventTarget {
             }
 
             let attackResult = _combatUtilities__WEBPACK_IMPORTED_MODULE_0__["default"].processAttack(source, target);
-            this.applyExposeOnAttack(source, target, attackResult.didHit);
+            this.applyExposeOnAttack(source, target);
             this.applyFortifyFromAttack(source, target);
             if (this.zone?.isDungeon && target.isPlayer && attackResult.didHit && attackResult.damageDone > 0) {
                 const log = this.generateCombatLog(source, "autoAttack", target, attackResult);
@@ -1753,9 +1753,6 @@ class CombatSimulator extends EventTarget {
         }
 
         for (const buff of abilityEffect.buffs) {
-            if (buff.isPerDamageDealt && damageDealt <= 0) {
-                continue;
-            }
             let appliedBuff = buff;
             if (buff.isPerDamageDealt) {
                 appliedBuff = structuredClone(buff);
@@ -1804,7 +1801,7 @@ class CombatSimulator extends EventTarget {
                 let tempSource = parryTarget;
 
                 let attackResult = _combatUtilities__WEBPACK_IMPORTED_MODULE_0__["default"].processAttack(tempSource, tempTarget);
-                this.applyExposeOnAttack(tempSource, tempTarget, attackResult.didHit);
+                this.applyExposeOnAttack(tempSource, tempTarget);
                 this.applyFortifyFromAttack(tempSource, tempTarget);
 
                 this.simResult.addAttack(
@@ -1878,7 +1875,7 @@ class CombatSimulator extends EventTarget {
 
                 let attackResult = _combatUtilities__WEBPACK_IMPORTED_MODULE_0__["default"].processAttack(source, target, abilityEffect, echoMultiplier);
                 damageDealt += attackResult.damageDone;
-                this.applyExposeOnAttack(source, target, attackResult.didHit);
+                this.applyExposeOnAttack(source, target);
                 this.applyFortifyFromAttack(source, target);
 
                 if (this.zone?.isDungeon && target.isPlayer && attackResult.didHit && attackResult.damageDone > 0) {
@@ -2286,16 +2283,19 @@ class CombatUnit {
         smashAccuracyRating: 11,
         rangedAccuracyRating: 11,
         magicAccuracyRating: 11,
+        dragonbreathAccuracyRating: 11,
         stabMaxDamage: 11,
         slashMaxDamage: 11,
         smashMaxDamage: 11,
         rangedMaxDamage: 11,
         magicMaxDamage: 11,
+        dragonbreathMaxDamage: 11,
         stabEvasionRating: 11,
         slashEvasionRating: 11,
         smashEvasionRating: 11,
         rangedEvasionRating: 11,
         magicEvasionRating: 11,
+        dragonbreathEvasionRating: 11,
         defensiveMaxDamage: 0,
         totalArmor: 0.2,
         totalWaterResistance: 0.4,
@@ -2390,6 +2390,7 @@ class CombatUnit {
             rangedExperience: 0,
             magicExperience: 0,
             retaliation: 0,
+            dragonbreathResistance: 0,
             maxHitpointsRatio: 0,
             maxManapointsRatio: 0,
         },
@@ -2462,6 +2463,22 @@ class CombatUnit {
         let accuracyRatioBoost = this.getBuffBoost("/buff_types/accuracy").ratioBoost;
         let damageRatioBoost = this.getBuffBoost("/buff_types/damage").ratioBoost;
 
+        let evasionBoosts = this.getBuffBoosts("/buff_types/evasion");
+        this.combatDetails.dragonbreathAccuracyRating =
+            (10 + this.combatDetails.attackLevel) *
+            (1 + accuracyRatioBoost) *
+            (1 + accuracyRatioBoostFromFury);
+        this.combatDetails.dragonbreathMaxDamage =
+            (10 + this.combatDetails.attackLevel) *
+            (1 + damageRatioBoost) *
+            (1 + damageRatioBoostFromFury);
+        let baseDragonbreathEvasion = 10 + this.combatDetails.defenseLevel;
+        this.combatDetails.dragonbreathEvasionRating = baseDragonbreathEvasion;
+        for (const boost of evasionBoosts) {
+            this.combatDetails.dragonbreathEvasionRating += boost.flatBoost;
+            this.combatDetails.dragonbreathEvasionRating += baseDragonbreathEvasion * boost.ratioBoost;
+        }
+
         ["stab", "slash", "smash"].forEach((style) => {
             this.combatDetails[style + "AccuracyRating"] =
                 (10 + this.combatDetails.attackLevel) *
@@ -2475,7 +2492,6 @@ class CombatUnit {
                 (1 + damageRatioBoostFromFury);
             let baseEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats[style + "Evasion"]);
             this.combatDetails[style + "EvasionRating"] = baseEvasion;
-            let evasionBoosts = this.getBuffBoosts("/buff_types/evasion");
             for (const boost of evasionBoosts) {
                 this.combatDetails[style + "EvasionRating"] += boost.flatBoost;
                 this.combatDetails[style + "EvasionRating"] += baseEvasion * boost.ratioBoost;
@@ -2506,7 +2522,6 @@ class CombatUnit {
 
         let baseRangedEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats.rangedEvasion);
         this.combatDetails.rangedEvasionRating = baseRangedEvasion;
-        let evasionBoosts = this.getBuffBoosts("/buff_types/evasion");
         for (const boost of evasionBoosts) {
             this.combatDetails.rangedEvasionRating += boost.flatBoost;
             this.combatDetails.rangedEvasionRating += baseRangedEvasion * boost.ratioBoost;
@@ -2600,6 +2615,8 @@ class CombatUnit {
                 + this.combatDetails.totalFireResistance
             ) / 3
         ) / 2;
+        this.combatDetails.combatStats.dragonbreathResistance =
+            this.getBuffBoost("/buff_types/dragonbreath_resistance").flatBoost;
 
         let hpRegenBoosts = this.getBuffBoost("/buff_types/hp_regen");
         this.combatDetails.combatStats.hpRegenPer10 += this.combatDetails.combatStats.hpRegenPer10 * hpRegenBoosts.ratioBoost;
@@ -2978,9 +2995,9 @@ class CombatUtilities {
                 targetEvasionRating = target.combatDetails.magicEvasionRating;
                 break;
             case "/combat_styles/dragonbreath":
-                sourceAccuracyRating = 10 + source.combatDetails.attackLevel;
-                sourceAutoAttackMaxDamage = 10 + source.combatDetails.attackLevel;
-                targetEvasionRating = 10 + target.combatDetails.defenseLevel;
+                sourceAccuracyRating = source.combatDetails.dragonbreathAccuracyRating;
+                sourceAutoAttackMaxDamage = source.combatDetails.dragonbreathMaxDamage;
+                targetEvasionRating = target.combatDetails.dragonbreathEvasionRating;
                 break;
             default:
                 throw new Error("Unknown combat style: " + combatStyle);
@@ -3032,7 +3049,8 @@ class CombatUtilities {
                 thornType = "elementalThorns";
                 break;
             case "/damage_types/dragonbreath":
-                targetResistance = target.combatDetails.totalOverallResistance;
+                targetResistance = target.combatDetails.totalOverallResistance
+                    + target.combatDetails.combatStats.dragonbreathResistance;
                 break;
             default:
                 throw new Error("Unknown damage type: " + damageType);
@@ -3134,15 +3152,6 @@ class CombatUtilities {
             if (penetratedTargetResistance < 0) {
                 targetDamageTakenRatio = (100 - penetratedTargetResistance) / 100;
             }
-            if (damageType == "/damage_types/dragonbreath") {
-                const dragonScaleResistance = target.getBuffBoost(
-                    "/buff_types/dragonbreath_resistance"
-                );
-                const effectiveResistance = target.combatDetails.totalOverallResistance
-                    + dragonScaleResistance.flatBoost;
-                targetDamageTakenRatio = effectiveResistance / (100 + effectiveResistance);
-            }
-
             const mitigatedBaseDamage = Math.ceil(targetDamageTakenRatio * baseDamageRoll);
             const mitigatedDamage = Math.ceil(targetDamageTakenRatio * damageRoll);
             const storedOverkillDamage = Math.max(0, source.storedOverkillDamage ?? 0);
