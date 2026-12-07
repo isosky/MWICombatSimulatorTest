@@ -239,6 +239,14 @@ class CombatUtilities {
             if (penetratedTargetResistance < 0) {
                 targetDamageTakenRatio = (100 - penetratedTargetResistance) / 100;
             }
+            if (damageType == "/damage_types/dragonbreath") {
+                const dragonScaleResistance = target.getBuffBoost(
+                    "/buff_types/dragonbreath_resistance"
+                );
+                const effectiveResistance = target.combatDetails.totalOverallResistance
+                    + dragonScaleResistance.flatBoost;
+                targetDamageTakenRatio = effectiveResistance / (100 + effectiveResistance);
+            }
 
             const mitigatedBaseDamage = Math.ceil(targetDamageTakenRatio * baseDamageRoll);
             const mitigatedDamage = Math.ceil(targetDamageTakenRatio * damageRoll);

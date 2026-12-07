@@ -109,7 +109,7 @@ test("equipment and talisman caches match a fresh recalculation after input edit
     assert.deepEqual(player.combatDetails, uncached.combatDetails);
 });
 
-test("fortify uses the highest active grade and refreshes up to four defense stacks", () => {
+test("fortify uses the highest active grade and refreshes up to three defense stacks", () => {
     const player = new simulator.Player();
     player.defenseLevel = 100;
     player.talismanModifiers = [
@@ -130,7 +130,7 @@ test("fortify uses the highest active grade and refreshes up to four defense sta
     for (let second = 0; second <= 4; second++) {
         combat.simulationTime = second * 1e9;
         combat.applyFortifyOnHit(player);
-        const stacks = Math.min(second + 1, 4);
+        const stacks = Math.min(second + 1, 3);
         for (let i = 0; i < stats.length; i++) {
             assert.ok(Math.abs(player.combatDetails[stats[i]] - base[i] * (1 + perStack * stacks)) < 1e-10);
         }
@@ -139,7 +139,7 @@ test("fortify uses the highest active grade and refreshes up to four defense sta
     for (let second = 5; second <= 9; second++) {
         combat.simulationTime = second * 1e9;
         combat.processCheckBuffExpirationEvent(combat.eventQueue.getNextEvent());
-        const stacks = second < 9 ? 4 : 0;
+        const stacks = second < 9 ? 3 : 0;
         for (let i = 0; i < stats.length; i++) {
             assert.ok(Math.abs(player.combatDetails[stats[i]] - base[i] * (1 + perStack * stacks)) < 1e-10);
         }
@@ -151,7 +151,50 @@ test("fortify uses the highest active grade and refreshes up to four defense sta
     assert.equal(player.combatDetails.totalArmor, base[0]);
 });
 
-test("fortify triggers on actual auto, ability, parry and retaliation hits, but not misses or lethal hits", () => {
+test("dragonbreath uses overall resistance plus dragon scale coffee resistance", () => {
+    const source = new simulator.CombatUnit();
+    source.hrid = "dragon";
+    source.attackLevel = 100;
+    source.combatDetails.attackLevel = 100;
+    source.combatDetails.combatStats.taskDamage = 0;
+    source.combatDetails.combatStats.abilityDamage = 0;
+    source.combatDetails.currentHitpoints = 10000;
+
+    const target = new simulator.CombatUnit();
+    target.hrid = "target";
+    target.defenseLevel = 100;
+    target.combatDetails.defenseLevel = 100;
+    target.combatDetails.totalOverallResistance = 100;
+    target.combatDetails.currentHitpoints = 10000;
+    target.getBuffBoost = (type) => type === "/buff_types/dragonbreath_resistance"
+        ? { ratioBoost: 0, flatBoost: 300 }
+        : { ratioBoost: 0, flatBoost: 0 };
+
+    const abilityEffect = {
+        combatStyleHrid: "/combat_styles/dragonbreath",
+        damageType: "/damage_types/dragonbreath",
+        damageFlat: 0,
+        damageRatio: 4,
+        armorDamageRatio: 0,
+        overallResistanceDamageRatio: 0,
+        bonusAccuracyRatio: 0,
+        hpDrainRatio: 0,
+    };
+    const originalRandomInt = simulator.CombatUtilities.randomInt;
+    const originalRandom = Math.random;
+    simulator.CombatUtilities.randomInt = () => 100;
+    Math.random = () => 0;
+    try {
+        const result = simulator.CombatUtilities.processAttack(source, target, abilityEffect);
+        assert.equal(result.didHit, true);
+        assert.equal(result.damageDone, 80);
+    } finally {
+        simulator.CombatUtilities.randomInt = originalRandomInt;
+        Math.random = originalRandom;
+    }
+});
+
+test("fortify triggers on enemy attack attempts and retaliation attempts, but not lethal targets", () => {
     const player = new simulator.Player();
     player.hrid = "player1";
     player.equipment["/equipment_types/belt"] = new simulator.Equipment("/items/large_talisman_belt", 0);
@@ -178,22 +221,23 @@ test("fortify triggers on actual auto, ability, parry and retaliation hits, but 
     const stacks = () => player.combatBuffs["/buff_uniques/fortify_armor"]?.stacks || 0;
     try {
         combat.processAutoAttackEvent({ source: enemy });
-        assert.equal(stacks(), 0);
+        assert.equal(stacks(), 1);
         result = { ...result, didHit: true };
         combat.processAutoAttackEvent({ source: enemy });
-        assert.equal(stacks(), 1);
-        combat.processAbilityDamageEffect(enemy, ability, effect);
         assert.equal(stacks(), 2);
+        combat.processAbilityDamageEffect(enemy, ability, effect);
+        assert.equal(stacks(), 3);
         combat.checkParry = () => enemy;
         combat.processAbilityDamageEffect(player, ability, effect);
         assert.equal(stacks(), 3);
         combat.checkParry = () => undefined;
-        result = { ...result, didHit: false, retaliationDidHit: true };
+        enemy.combatDetails.combatStats.retaliation = 0.1;
+        result = { ...result, didHit: false, retaliationDidHit: false };
         combat.processAutoAttackEvent({ source: player });
-        assert.equal(stacks(), 4);
+        assert.equal(stacks(), 3);
         player.clearBuffs();
         player.combatDetails.currentHitpoints = 0;
-        combat.applyFortifyFromAttack(enemy, player, { didHit: true, retaliationDidHit: false });
+        combat.applyFortifyFromAttack(enemy, player);
         assert.equal(stacks(), 0);
     } finally {
         simulator.CombatUtilities.processAttack = originalAttack;

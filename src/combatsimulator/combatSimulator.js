@@ -480,7 +480,7 @@ class CombatSimulator extends EventTarget {
 
         const existing = unit.combatBuffs["/buff_uniques/fortify_armor"];
         const stacks = existing && existing.startTime + existing.duration > this.simulationTime
-            ? Math.min(existing.stacks + 1, 4) : 1;
+            ? Math.min(existing.stacks + 1, 3) : 1;
         const buffs = ["armor", "water_resistance", "nature_resistance", "fire_resistance"].map((type) => ({
             uniqueHrid: `/buff_uniques/fortify_${type}`,
             typeHrid: `/buff_types/${type}`,
@@ -493,9 +493,11 @@ class CombatSimulator extends EventTarget {
         this.scheduleFortifyExpiration(unit);
     }
 
-    applyFortifyFromAttack(source, target, attackResult) {
-        if (attackResult.didHit) this.applyFortifyOnHit(target);
-        if (attackResult.retaliationDidHit) this.applyFortifyOnHit(source);
+    applyFortifyFromAttack(source, target) {
+        this.applyFortifyOnHit(target);
+        if (target.combatDetails.combatStats.retaliation > 0) {
+            this.applyFortifyOnHit(source);
+        }
     }
 
     applyExposeOnAttack(source, target, didHit) {
@@ -561,7 +563,7 @@ class CombatSimulator extends EventTarget {
 
             let attackResult = CombatUtilities.processAttack(source, target);
             this.applyExposeOnAttack(source, target, attackResult.didHit);
-            this.applyFortifyFromAttack(source, target, attackResult);
+            this.applyFortifyFromAttack(source, target);
             if (this.zone?.isDungeon && target.isPlayer && attackResult.didHit && attackResult.damageDone > 0) {
                 const log = this.generateCombatLog(source, "autoAttack", target, attackResult);
                 this.addToWipeLogs(log);
@@ -1456,7 +1458,7 @@ class CombatSimulator extends EventTarget {
 
                 let attackResult = CombatUtilities.processAttack(tempSource, tempTarget);
                 this.applyExposeOnAttack(tempSource, tempTarget, attackResult.didHit);
-                this.applyFortifyFromAttack(tempSource, tempTarget, attackResult);
+                this.applyFortifyFromAttack(tempSource, tempTarget);
 
                 this.simResult.addAttack(
                     tempSource,
@@ -1530,7 +1532,7 @@ class CombatSimulator extends EventTarget {
                 let attackResult = CombatUtilities.processAttack(source, target, abilityEffect, echoMultiplier);
                 damageDealt += attackResult.damageDone;
                 this.applyExposeOnAttack(source, target, attackResult.didHit);
-                this.applyFortifyFromAttack(source, target, attackResult);
+                this.applyFortifyFromAttack(source, target);
 
                 if (this.zone?.isDungeon && target.isPlayer && attackResult.didHit && attackResult.damageDone > 0) {
                     const log = this.generateCombatLog(source, ability.hrid, target, attackResult);
