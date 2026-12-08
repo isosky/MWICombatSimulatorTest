@@ -3,6 +3,7 @@ import Player from "./combatsimulator/player";
 import Zone from "./combatsimulator/zone";
 import Labyrinth from "./combatsimulator/labyrinth";
 import { getPersonalBuffsForPlayer, mapPersonalBuffsByPlayer } from "./personalBuffs";
+import { createAdditionalGuildShrineBuffs } from "./guildShrineBuffs";
 
 onmessage = async function (event) {
     switch (event.data.type) {
@@ -181,6 +182,7 @@ onmessage = async function (event) {
                         "duration": 0
                     });
                 }
+                currentPlayer.extraBuffs.push(...createAdditionalGuildShrineBuffs(playersData[i].guildShrine));
                 // 精神神龛
                 currentPlayer.combatDetails.combatStats.maxHitpointsRatio = 0.01 * playersData[i].guildShrine.spirit;
                 currentPlayer.combatDetails.combatStats.maxManapointsRatio = 0.01 * playersData[i].guildShrine.spirit;

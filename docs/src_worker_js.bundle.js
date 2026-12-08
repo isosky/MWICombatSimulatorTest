@@ -5438,6 +5438,30 @@ onmessage = async function (event) {
                 // 精神神龛
                 currentPlayer.combatDetails.combatStats.maxHitpointsRatio = 0.01 * playersData[i].guildShrine.spirit;
                 currentPlayer.combatDetails.combatStats.maxManapointsRatio = 0.01 * playersData[i].guildShrine.spirit;
+                if (playersData[i].guildShrine.scholar > 0) {
+                    currentPlayer.extraBuffs.push({
+                        "uniqueHrid": "/buff_uniques/scholar_guild_buff",
+                        "typeHrid": "/buff_types/wisdom",
+                        "ratioBoost": 0,
+                        "ratioBoostLevelBonus": 0,
+                        "flatBoost": 0.005 * playersData[i].guildShrine.scholar,
+                        "flatBoostLevelBonus": 0,
+                        "startTime": "0001-01-01T00:00:00Z",
+                        "duration": 0
+                    });
+                }
+                if (playersData[i].guildShrine.rarity > 0) {
+                    currentPlayer.extraBuffs.push({
+                        "uniqueHrid": "/buff_uniques/rarity_guild_buff",
+                        "typeHrid": "/buff_types/rare_find",
+                        "ratioBoost": 0.015 * playersData[i].guildShrine.rarity,
+                        "ratioBoostLevelBonus": 0,
+                        "flatBoost": 0,
+                        "flatBoostLevelBonus": 0,
+                        "startTime": "0001-01-01T00:00:00Z",
+                        "duration": 0
+                    });
+                }
                 if (!event.data.quiet) console.log(currentPlayer);
                 players.push(currentPlayer);
             }

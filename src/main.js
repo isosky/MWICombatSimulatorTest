@@ -3949,6 +3949,10 @@ function collectSimulationPlayers(selectedPlayers, isLabyrinthMode = null) {
             player.guildShrine.tempo = Number(inputLevel_tempo.value);
             let inputLevel_spirit = document.getElementById("inputLevel_spirit");
             player.guildShrine.spirit = Number(inputLevel_spirit.value);
+            let inputLevel_rarity = document.getElementById("inputLevel_rarity");
+            player.guildShrine.rarity = Number(inputLevel_rarity.value);
+            let inputLevel_scholar = document.getElementById("inputLevel_scholar");
+            player.guildShrine.scholar = Number(inputLevel_scholar.value);
             playersToSim.push(structuredClone(player));
         }
     }
@@ -4742,7 +4746,7 @@ function getEquipmentSetFromUI() {
         equipmentSet.levels[skill] = Number(levelInput.value);
     });
 
-    ['force', 'tempo', 'spirit'].forEach((skill) => {
+    ['force', 'tempo', 'spirit', 'rarity', 'scholar'].forEach((skill) => {
         let levelInput = document.getElementById("inputLevel_" + skill);
         equipmentSet.guildShrine[skill] = Number(levelInput.value);
     });
@@ -4815,7 +4819,7 @@ function loadEquipmentSetIntoUI(equipmentSet) {
         levelInput.value = equipmentSet.levels[skill] ?? 1;
     });
 
-    ["force", "tempo", "spirit"].forEach((skill) => {
+    ["force", "tempo", "spirit", "rarity", "scholar"].forEach((skill) => {
         document.getElementById("inputLevel_" + skill).value =
             Number(equipmentSet.guildShrine?.[skill]) || 0;
     });
@@ -5028,7 +5032,14 @@ function doSoloExport() {
         zone: zoneSelect.value,
         simulationTime: simulationTimeInput.value,
         houseRooms: player.houseRooms,
-        achievements: player.achievements
+        achievements: player.achievements,
+        guildShrine: {
+            force: document.getElementById("inputLevel_force").value,
+            tempo: document.getElementById("inputLevel_tempo").value,
+            spirit: document.getElementById("inputLevel_spirit").value,
+            rarity: document.getElementById("inputLevel_rarity").value,
+            scholar: document.getElementById("inputLevel_scholar").value
+        }
     };
     try {
         navigator.clipboard.writeText(JSON.stringify(state)).then(() => alert("Current set has been copied to clipboard."));
@@ -5290,6 +5301,10 @@ function doSoloImport() {
             player.achievements[detail.hrid] = false;
         }
     }
+    ["force", "tempo", "spirit", "rarity", "scholar"].forEach((shrine) => {
+        document.getElementById("inputLevel_" + shrine).value =
+            Number(importSet.guildShrine?.[shrine]) || 0;
+    });
     refreshAchievementStatics();
 
     if ("zone" in importSet) {
@@ -5355,7 +5370,9 @@ function savePreviousPlayer(playerId) {
         guildShrine: {
             "force": document.getElementById("inputLevel_force").value,
             "tempo": document.getElementById("inputLevel_tempo").value,
-            "spirit": document.getElementById("inputLevel_spirit").value
+            "spirit": document.getElementById("inputLevel_spirit").value,
+            "rarity": document.getElementById("inputLevel_rarity").value,
+            "scholar": document.getElementById("inputLevel_scholar").value
         }
     };
     try {
@@ -5503,6 +5520,8 @@ function updateNextPlayer(currentPlayerNumber) {
     document.getElementById("inputLevel_force").value = importSet?.guildShrine?.force || 0;
     document.getElementById("inputLevel_tempo").value = importSet?.guildShrine?.tempo || 0;
     document.getElementById("inputLevel_spirit").value = importSet?.guildShrine?.spirit || 0;
+    document.getElementById("inputLevel_rarity").value = importSet?.guildShrine?.rarity || 0;
+    document.getElementById("inputLevel_scholar").value = importSet?.guildShrine?.scholar || 0;
 
     refreshAchievementStatics();
 }

@@ -5396,6 +5396,53 @@ class Zone {
 
 /***/ }),
 
+/***/ "./src/guildShrineBuffs.js":
+/*!*********************************!*\
+  !*** ./src/guildShrineBuffs.js ***!
+  \*********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createAdditionalGuildShrineBuffs: () => (/* binding */ createAdditionalGuildShrineBuffs)
+/* harmony export */ });
+function createAdditionalGuildShrineBuffs(guildShrine = {}) {
+    const buffs = [];
+    const scholarLevel = Number(guildShrine.scholar) || 0;
+    const rarityLevel = Number(guildShrine.rarity) || 0;
+
+    if (scholarLevel > 0) {
+        buffs.push({
+            uniqueHrid: "/buff_uniques/scholar_guild_buff",
+            typeHrid: "/buff_types/wisdom",
+            ratioBoost: 0,
+            ratioBoostLevelBonus: 0,
+            flatBoost: 0.005 * scholarLevel,
+            flatBoostLevelBonus: 0,
+            startTime: "0001-01-01T00:00:00Z",
+            duration: 0,
+        });
+    }
+
+    if (rarityLevel > 0) {
+        buffs.push({
+            uniqueHrid: "/buff_uniques/rarity_guild_buff",
+            typeHrid: "/buff_types/rare_find",
+            ratioBoost: 0.015 * rarityLevel,
+            ratioBoostLevelBonus: 0,
+            flatBoost: 0,
+            flatBoostLevelBonus: 0,
+            startTime: "0001-01-01T00:00:00Z",
+            duration: 0,
+        });
+    }
+
+    return buffs;
+}
+
+
+/***/ }),
+
 /***/ "./src/personalBuffs.js":
 /*!******************************!*\
   !*** ./src/personalBuffs.js ***!
@@ -5436,6 +5483,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _combatsimulator_zone__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./combatsimulator/zone */ "./src/combatsimulator/zone.js");
 /* harmony import */ var _combatsimulator_labyrinth__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./combatsimulator/labyrinth */ "./src/combatsimulator/labyrinth.js");
 /* harmony import */ var _personalBuffs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./personalBuffs */ "./src/personalBuffs.js");
+/* harmony import */ var _guildShrineBuffs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./guildShrineBuffs */ "./src/guildShrineBuffs.js");
+
 
 
 
@@ -5619,6 +5668,7 @@ onmessage = async function (event) {
                         "duration": 0
                     });
                 }
+                currentPlayer.extraBuffs.push(...(0,_guildShrineBuffs__WEBPACK_IMPORTED_MODULE_5__.createAdditionalGuildShrineBuffs)(playersData[i].guildShrine));
                 // 精神神龛
                 currentPlayer.combatDetails.combatStats.maxHitpointsRatio = 0.01 * playersData[i].guildShrine.spirit;
                 currentPlayer.combatDetails.combatStats.maxManapointsRatio = 0.01 * playersData[i].guildShrine.spirit;

@@ -109,6 +109,20 @@ test("equipment and talisman caches match a fresh recalculation after input edit
     assert.deepEqual(player.combatDetails, uncached.combatDetails);
 });
 
+test("scholar and rarity guild shrines apply their per-level combat bonuses", () => {
+    const player = new simulator.Player();
+    player.combatBuffs = Object.fromEntries(
+        simulator.createAdditionalGuildShrineBuffs({ scholar: 2, rarity: 3 })
+            .map((buff) => [buff.uniqueHrid, buff])
+    );
+
+    player.updateCombatDetails();
+
+    assert.equal(player.combatDetails.combatStats.combatExperience, 0.01);
+    assert.equal(player.combatDetails.combatStats.combatRareFind, 0.045);
+    assert.deepEqual(simulator.createAdditionalGuildShrineBuffs({ scholar: 0, rarity: 0 }), []);
+});
+
 test("fortify uses the highest active grade and refreshes up to three defense stacks", () => {
     const player = new simulator.Player();
     player.defenseLevel = 100;
