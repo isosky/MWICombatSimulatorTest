@@ -238,7 +238,30 @@
 
         #startSimulationModal .modal-dialog {
             width: calc(100% - 2rem);
-            max-width: 720px;
+            max-width: 1200px;
+        }
+
+        #personalBuffsBox:not(.d-none) {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        #personalBuffsBox .character-group {
+            min-width: 0;
+            margin-bottom: 0 !important;
+        }
+
+        @media (max-width: 767.98px) {
+            #personalBuffsBox:not(.d-none) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            #personalBuffsBox:not(.d-none) {
+                grid-template-columns: 1fr;
+            }
         }
 
         .simulation-quick-button {
@@ -2132,6 +2155,10 @@
                             </div>
                             <div class="col-12 pt-1">
                                 <div id="extraBuffCheckBox" class="outlined-box p-3">
+                                    <button type="button" class="btn btn-primary mb-2" id="buttonStartSimulation"
+                                        data-bs-dismiss="modal" data-i18n="common:controls.startSimulation">
+                                        Start Simulation
+                                    </button>
                                     <div class="form-check form-switch mb-1">
                                         <input class="form-check-input" type="checkbox" id="mooPassToggle">
                                         <label class="form-check-label" for="mooPassToggle"
@@ -2175,9 +2202,12 @@
                                         <input class="form-check-input" type="checkbox" id="personalBuffsToggle">
                                         <label class="form-check-label" for="personalBuffsToggle"
                                             data-i18n="personalBuffs.title">Personal Buffs</label>
-                                        <div id="personalBuffsBox" class="d-none">
-                                            <!-- Personal buffs will be dynamically added here -->
-                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary mb-2"
+                                        id="enableAllScrollsButton"
+                                        data-i18n="personalBuffs.enableAllScrolls">Enable All Scrolls</button>
+                                    <div id="personalBuffsBox" class="d-none">
+                                        <!-- Personal buffs will be dynamically added here -->
                                     </div>
                                 </div>
                             </div>
@@ -2242,8 +2272,6 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" id="buttonStartSimulation" data-bs-dismiss="modal"
-                        data-i18n="common:controls.startSimulation">Start Simulation</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
                         data-i18n="common:controls.close">Close</button>
                 </div>

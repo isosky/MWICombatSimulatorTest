@@ -10383,3 +10383,30 @@ updateUI();
 /******/ })()
 ;
 //# sourceMappingURL=bundle.js.map
+
+(() => {
+    const button = document.getElementById('enableAllScrollsButton');
+    const personalBuffsToggle = document.getElementById('personalBuffsToggle');
+    const personalBuffsTable = document.getElementById('personalBuffsBox');
+    if (!button || !personalBuffsToggle || !personalBuffsTable) return;
+
+    button.addEventListener('click', () => {
+        const selectedPlayerHrids = new Set(
+            Array.from(document.querySelectorAll('#playerCheckBox .player-checkbox:checked'))
+                .map((checkbox) => checkbox.id)
+        );
+        if (selectedPlayerHrids.size === 0) return;
+
+        if (!personalBuffsToggle.checked) {
+            personalBuffsToggle.checked = true;
+            personalBuffsToggle.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        personalBuffsTable.querySelectorAll('.character-group').forEach((group) => {
+            if (!selectedPlayerHrids.has(group.dataset.playerHrid)) return;
+            group.querySelectorAll("input[type='checkbox']").forEach((input) => {
+                input.checked = true;
+            });
+        });
+    });
+})();
