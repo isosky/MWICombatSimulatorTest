@@ -4,8 +4,8 @@ import combatMonsterDetailMap from "./data/combatMonsterDetailMap.json";
 import Drops from "./drops";
 
 class Monster extends CombatUnit {
-    static difficultyHitpointMultipliers = [1, 1.19, 1.33, 1.42, 1.49, 1.55];
-    static difficultyExperienceMultipliers = [1, 1.6, 2.5, 3.7, 5.2, 7];
+    static difficultyHitpointMultipliers = [1, 1.19, 1.33, 1.42, 1.49, 1.55, 1.59];
+    static difficultyExperienceMultipliers = [1, 1.6, 2.5, 3.7, 5.2, 7, 9.1];
 
     difficultyTier = 0;
 
