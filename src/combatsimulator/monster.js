@@ -4,7 +4,6 @@ import combatMonsterDetailMap from "./data/combatMonsterDetailMap.json";
 import Drops from "./drops";
 
 class Monster extends CombatUnit {
-    static difficultyHitpointMultipliers = [1, 1.19, 1.33, 1.42, 1.49, 1.55, 1.59];
     static difficultyExperienceMultipliers = [1, 1.6, 2.5, 3.7, 5.2, 7, 9.1];
 
     difficultyTier = 0;
@@ -59,7 +58,7 @@ class Monster extends CombatUnit {
 
         let labyrinthScaleFactor = this.roomLevel / this.LabyrinthMonsterBaseRoomLevel;
 
-        this.staminaLevel = levelMultiplier * (gameMonster.combatDetails.staminaLevel + levelBonus) * labyrinthScaleFactor;
+        this.staminaLevel = (1.0 + 0.5 * this.difficultyTier) * (gameMonster.combatDetails.staminaLevel + levelBonus) * labyrinthScaleFactor;
         this.intelligenceLevel = levelMultiplier * (gameMonster.combatDetails.intelligenceLevel + levelBonus) * labyrinthScaleFactor;
         this.attackLevel = levelMultiplier * (gameMonster.combatDetails.attackLevel + levelBonus) * labyrinthScaleFactor;
         this.meleeLevel = levelMultiplier * (gameMonster.combatDetails.meleeLevel + levelBonus) * labyrinthScaleFactor;
@@ -158,11 +157,6 @@ class Monster extends CombatUnit {
         }
 
         super.updateCombatDetails();
-
-        this.combatDetails.maxHitpoints = Math.floor(
-            this.combatDetails.maxHitpoints
-            * Monster.difficultyHitpointMultipliers[this.difficultyTier]
-        );
     }
 }
 

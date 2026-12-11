@@ -60,6 +60,26 @@ function createUncachedPlayer(player) {
     return reference;
 }
 
+test("monster health follows difficulty-scaled stamina", () => {
+    const cases = [
+        ["novice_sorcerer", [800, 1450, 2300, 3350, 4600, 6050, 7700]],
+        ["zombie", [1800, 2950, 4300, 5850, 7600, 9550, 11700]],
+        ["veyes", [1230, 2095, 3160, 4425, 5890, 7555, 9420]],
+    ];
+    for (const [name, expected] of cases) {
+        expected.forEach((hp, tier) => {
+            const monster = new simulator.Monster(`/monsters/${name}`, tier);
+            monster.updateCombatDetails();
+            assert.equal(monster.combatDetails.maxHitpoints, hp, `${name} T${tier}`);
+        });
+    }
+    for (const [name, hp] of [["eye", 8460], ["magnetic_golem", 10100], ["abyssal_imp", 11700]]) {
+        const monster = new simulator.Monster(`/monsters/${name}`, 6);
+        monster.updateCombatDetails();
+        assert.equal(monster.combatDetails.maxHitpoints, hp, `${name} T6`);
+    }
+});
+
 test("equipment and talisman caches match a fresh recalculation after input edits", () => {
     const [itemHrid, item] = Object.entries(simulator.itemDetailMap).find(([, candidate]) =>
         candidate.equipmentDetail?.type

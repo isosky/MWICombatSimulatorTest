@@ -3,6 +3,7 @@ export { default as CombatSimulator } from "../src/combatsimulator/combatSimulat
 export { default as CombatUtilities } from "../src/combatsimulator/combatUtilities";
 export { default as Equipment } from "../src/combatsimulator/equipment";
 export { default as EventQueue } from "../src/combatsimulator/events/eventQueue";
+export { default as Monster } from "../src/combatsimulator/monster";
 export { default as Player } from "../src/combatsimulator/player";
 export { default as itemDetailMap } from "../src/combatsimulator/data/itemDetailMap.json";
 export { getPersonalBuffsForPlayer, mapPersonalBuffsByPlayer } from "../src/personalBuffs";
