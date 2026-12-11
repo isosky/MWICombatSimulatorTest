@@ -10405,18 +10405,19 @@ updateUI();
 
 (() => {
     const button = document.getElementById('enableAllScrollsButton');
+    const disableButton = document.getElementById('disableAllScrollsButton');
     const personalBuffsToggle = document.getElementById('personalBuffsToggle');
     const personalBuffsTable = document.getElementById('personalBuffsBox');
-    if (!button || !personalBuffsToggle || !personalBuffsTable) return;
+    if (!button || !disableButton || !personalBuffsToggle || !personalBuffsTable) return;
 
-    button.addEventListener('click', () => {
+    const setAllScrolls = (enabled) => {
         const selectedPlayerHrids = new Set(
             Array.from(document.querySelectorAll('#playerCheckBox .player-checkbox:checked'))
                 .map((checkbox) => checkbox.id)
         );
         if (selectedPlayerHrids.size === 0) return;
 
-        if (!personalBuffsToggle.checked) {
+        if (enabled && !personalBuffsToggle.checked) {
             personalBuffsToggle.checked = true;
             personalBuffsToggle.dispatchEvent(new Event('change', { bubbles: true }));
         }
@@ -10424,8 +10425,10 @@ updateUI();
         personalBuffsTable.querySelectorAll('.character-group').forEach((group) => {
             if (!selectedPlayerHrids.has(group.dataset.playerHrid)) return;
             group.querySelectorAll("input[type='checkbox']").forEach((input) => {
-                input.checked = true;
+                input.checked = enabled;
             });
         });
-    });
+    };
+    button.addEventListener('click', () => setAllScrolls(true));
+    disableButton.addEventListener('click', () => setAllScrolls(false));
 })();

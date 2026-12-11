@@ -5888,14 +5888,14 @@ function initExtraBuffSection() {
         personalBuffsTable.classList.toggle('d-none');
     }
 
-    document.getElementById('enableAllScrollsButton').addEventListener('click', () => {
+    const setAllScrolls = (enabled) => {
         const selectedPlayerHrids = new Set(
             Array.from(document.querySelectorAll('#playerCheckBox .player-checkbox:checked'))
                 .map((checkbox) => checkbox.id)
         );
         if (selectedPlayerHrids.size === 0) return;
 
-        if (!personalBuffsToggle.checked) {
+        if (enabled && !personalBuffsToggle.checked) {
             personalBuffsToggle.checked = true;
             personalBuffsToggle.dispatchEvent(new Event('change', { bubbles: true }));
         }
@@ -5903,10 +5903,12 @@ function initExtraBuffSection() {
         personalBuffsTable.querySelectorAll('.character-group').forEach((group) => {
             if (!selectedPlayerHrids.has(group.dataset.playerHrid)) return;
             group.querySelectorAll("input[type='checkbox']").forEach((input) => {
-                input.checked = true;
+                input.checked = enabled;
             });
         });
-    });
+    };
+    document.getElementById('enableAllScrollsButton').addEventListener('click', () => setAllScrolls(true));
+    document.getElementById('disableAllScrollsButton').addEventListener('click', () => setAllScrolls(false));
 
 }
 

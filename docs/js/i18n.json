@@ -2230,6 +2230,7 @@
             "personalBuffs": {
                 "title": "Personal Buffs",
                 "enableAllScrolls": "Enable All Scrolls",
+                "disableAllScrolls": "Disable All Scrolls",
                 "duration": "Duration: "
             },
             "communityBuff": {
@@ -8831,6 +8832,7 @@
             "personalBuffs": {
                 "title": "个人增益",
                 "enableAllScrolls": "开启全部卷轴",
+                "disableAllScrolls": "关闭全部卷轴",
                 "duration": "持续时间: "
             },
             "communityBuff": {
