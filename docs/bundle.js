@@ -8130,6 +8130,7 @@ function initSimulationQuickButtons() {
         "/actions/combat/sinister_circus",
         "/actions/combat/enchanted_fortress",
         "/actions/combat/pirate_cove",
+        "/actions/combat/constellation_temple",
     ];
 
     const zoneButtons = zoneSelections.map((selection) => {

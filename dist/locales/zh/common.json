@@ -16,6 +16,10 @@
         "equipmentContribution": "装备加成",
         "talismanContribution": "符石加成"
     },
+    "personalBuffControls": {
+        "enableAllScrolls": "开启全部卷轴",
+        "disableAllScrolls": "关闭全部卷轴"
+    },
     "talismanPresets": {
         "namePlaceholder": "配置名称",
         "save": "保存",

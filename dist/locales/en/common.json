@@ -16,6 +16,10 @@
         "equipmentContribution": "Equipment Bonus",
         "talismanContribution": "Talisman Bonus"
     },
+    "personalBuffControls": {
+        "enableAllScrolls": "Enable All Scrolls",
+        "disableAllScrolls": "Disable All Scrolls"
+    },
     "talismanPresets": {
         "namePlaceholder": "Preset name",
         "save": "Save",
