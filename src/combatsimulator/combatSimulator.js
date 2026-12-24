@@ -462,9 +462,25 @@ class CombatSimulator extends EventTarget {
         }
         let randomIndex = Math.floor(Math.random() * parryUnits.length);
         if (parryUnits[randomIndex].combatDetails.combatStats.parry > Math.random()) {
-            return parryUnits[randomIndex];
+            const parryUnit = parryUnits[randomIndex];
+            const allies = parryUnit.isPlayer ? this.players : this.enemies;
+            const healTarget = allies.filter((unit) => unit && unit.combatDetails.currentHitpoints > 0)
+                .reduce((lowest, unit) => !lowest ||
+                    unit.combatDetails.currentHitpoints / unit.combatDetails.maxHitpoints <
+                    lowest.combatDetails.currentHitpoints / lowest.combatDetails.maxHitpoints ? unit : lowest, null);
+            if (healTarget) {
+                this.simResult.addHitpointsGained(healTarget, "parry", healTarget.addHitpoints(100));
+            }
+            return parryUnit;
         }
         return undefined;
+    }
+
+    processAutoAttack(source, target) {
+        const opponents = source.isPlayer ? this.enemies : this.players;
+        const livingOpponents = opponents.filter((unit) => unit && unit.combatDetails.currentHitpoints > 0);
+        const isLastEnemy = livingOpponents[livingOpponents.length - 1] === target;
+        return CombatUtilities.processAttack(source, target, null, 1, isLastEnemy);
     }
 
     scheduleFortifyExpiration(unit) {
@@ -561,7 +577,7 @@ class CombatSimulator extends EventTarget {
                 source = parryTarget;
             }
 
-            let attackResult = CombatUtilities.processAttack(source, target);
+            let attackResult = this.processAutoAttack(source, target);
             this.applyExposeOnAttack(source, target);
             this.applyFortifyFromAttack(source, target);
             if (this.zone?.isDungeon && target.isPlayer && attackResult.didHit && attackResult.damageDone > 0) {
@@ -1453,7 +1469,7 @@ class CombatSimulator extends EventTarget {
                 let tempTarget = source;
                 let tempSource = parryTarget;
 
-                let attackResult = CombatUtilities.processAttack(tempSource, tempTarget);
+                let attackResult = this.processAutoAttack(tempSource, tempTarget);
                 this.applyExposeOnAttack(tempSource, tempTarget);
                 this.applyFortifyFromAttack(tempSource, tempTarget);
 

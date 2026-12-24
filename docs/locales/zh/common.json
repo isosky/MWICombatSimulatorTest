@@ -234,6 +234,7 @@
         "damageTaken": "承受伤害",
         "damageOverTime": "持续伤害",
         "parryAttack": "招架攻击",
+        "parryHeal": "格挡回血",
         "source": "来源",
         "hitChance": "命中率",
         "totalExperience": "总经验",

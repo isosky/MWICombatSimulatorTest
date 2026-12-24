@@ -233,6 +233,7 @@
         "damageTaken": "Damage Taken",
         "damageOverTime": "damageOverTime",
         "parryAttack": "Parry Attack",
+        "parryHeal": "Parry Heal",
         "source": "Source",
         "hitChance": "Hitchance",
         "totalExperience": "Total Experience",

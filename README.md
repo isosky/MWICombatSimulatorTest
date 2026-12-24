@@ -14,6 +14,8 @@ Build webpack bundle:
 npm run build
 ```
 
+GitHub Pages serves the production site from `docs`; publish the current build there.
+
 Run locally:
 
 ```bash

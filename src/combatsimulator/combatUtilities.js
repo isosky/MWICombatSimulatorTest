@@ -46,7 +46,7 @@ class CombatUtilities {
         }
     }
 
-    static processAttack(source, target, abilityEffect = null, echoMultiplier = 1) {
+    static processAttack(source, target, abilityEffect = null, echoMultiplier = 1, isLastEnemy = false) {
         let combatStyle = abilityEffect
             ? abilityEffect.combatStyleHrid
             : source.combatDetails.combatStats.combatStyleHrid;
@@ -104,6 +104,9 @@ class CombatUtilities {
                 sourceDamageMultiplier = 1 + source.combatDetails.combatStats.physicalAmplify;
                 sourceResistance = source.combatDetails.totalArmor;
                 sourcePenetration = source.combatDetails.combatStats.armorPenetration;
+                if (!abilityEffect && isLastEnemy && source.combatDetails.combatStats.pierce > 0) {
+                    sourcePenetration += 0.1;
+                }
                 targetResistance = target.combatDetails.totalArmor;
                 targetThornPower = target.combatDetails.combatStats.physicalThorns;
                 targetPenetration = target.combatDetails.combatStats.armorPenetration;
@@ -203,7 +206,8 @@ class CombatUtilities {
         damageRoll *= (1 + source.combatDetails.combatStats.taskDamage);
         damageRoll *= (1 + target.combatDetails.combatStats.damageTaken);
         if (!abilityEffect) {
-            damageRoll += damageRoll * source.combatDetails.combatStats.autoAttackDamage;
+            const mayhemBonus = isLastEnemy && source.combatDetails.combatStats.mayhem > 0 ? 0.05 : 0;
+            damageRoll *= 1 + source.combatDetails.combatStats.autoAttackDamage + mayhemBonus;
         } else {
             damageRoll *= (1 + source.combatDetails.combatStats.abilityDamage);
         }

@@ -635,7 +635,7 @@ class CombatUnit {
                     if (haste > 0) {
                         cooldownDuration = cooldownDuration * 100 / (100 + haste);
                     }
-                    const elapsedCooldownRatio = CombatUnit.earlyInitialCastAbilityHrids.has(ability.hrid)
+                    const elapsedCooldownRatio = ability.isSpecialAbility || CombatUnit.earlyInitialCastAbilityHrids.has(ability.hrid)
                         ? 0.6 + Math.random() * 0.3
                         : 0.3 + Math.random() * 0.4;
                     ability.lastUsed = currentTime - Math.floor(cooldownDuration * elapsedCooldownRatio);

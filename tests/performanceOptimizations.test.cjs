@@ -80,6 +80,132 @@ test("monster health follows difficulty-scaled stamina", () => {
     }
 });
 
+test("monster initial cooldowns cover normal and special ability ranges", () => {
+    const monster = new simulator.CombatUnit();
+    monster.isPlayer = false;
+    const normal = { hrid: "/abilities/strike", cooldownDuration: 1000 };
+    const special = { hrid: "/abilities/insanity", isSpecialAbility: true, cooldownDuration: 1000 };
+    monster.abilities = [normal, special];
+    const random = Math.random;
+    try {
+        for (const [value, normalWait, specialWait] of [[0, 700, 400], [0.999, 301, 101]]) {
+            Math.random = () => value;
+            monster.resetCooldowns(10000);
+            assert.equal(normal.lastUsed + 1000 - 10000, normalWait);
+            assert.equal(special.lastUsed + 1000 - 10000, specialWait);
+        }
+    } finally {
+        Math.random = random;
+    }
+});
+
+test("last enemy receives mayhem damage and pierce armor penetration, including alone", () => {
+    const player = new simulator.CombatUnit();
+    player.isPlayer = true;
+    player.combatDetails.smashMaxDamage = 100;
+    player.combatDetails.smashAccuracyRating = 100000;
+    const enemy = new simulator.CombatUnit();
+    enemy.isPlayer = false;
+    enemy.combatDetails.smashEvasionRating = 1;
+    enemy.combatDetails.totalArmor = 0;
+    const otherEnemy = new simulator.CombatUnit();
+    otherEnemy.isPlayer = false;
+    const combat = new simulator.CombatSimulator([player], null, null);
+    combat.enemies = [enemy, otherEnemy];
+    const random = Math.random;
+    const randomInt = simulator.CombatUtilities.randomInt;
+    Math.random = () => 0;
+    simulator.CombatUtilities.randomInt = (_min, max) => max;
+    try {
+        const attack = (target) => {
+            target.combatDetails.currentHitpoints = 1000;
+            return combat.processAutoAttack(player, target).damageDone;
+        };
+        player.combatDetails.combatStats.mayhem = 0.8;
+        assert.equal(attack(enemy), 100);
+        otherEnemy.combatDetails.totalArmor = 0;
+        otherEnemy.combatDetails.smashEvasionRating = 1;
+        assert.equal(attack(otherEnemy), 105);
+        otherEnemy.combatDetails.currentHitpoints = 0;
+        assert.equal(attack(enemy), 105);
+        player.combatDetails.combatStats.mayhem = 0;
+        player.combatDetails.combatStats.pierce = 0.25;
+        enemy.combatDetails.totalArmor = 100;
+        assert.equal(attack(enemy), 53);
+        otherEnemy.combatDetails.currentHitpoints = 100;
+        assert.equal(attack(enemy), 50);
+        otherEnemy.combatDetails.totalArmor = 100;
+        assert.equal(attack(otherEnemy), 53);
+    } finally {
+        Math.random = random;
+        simulator.CombatUtilities.randomInt = randomInt;
+    }
+});
+
+test("parry heals the living ally with the lowest health percentage", () => {
+    const player = new simulator.CombatUnit();
+    player.isPlayer = true;
+    player.hrid = "player1";
+    player.combatDetails.combatStats.parry = 1;
+    player.combatDetails.maxHitpoints = 1000;
+    player.combatDetails.currentHitpoints = 900;
+    const ally = new simulator.CombatUnit();
+    ally.isPlayer = true;
+    ally.hrid = "player2";
+    ally.combatDetails.maxHitpoints = 500;
+    ally.combatDetails.currentHitpoints = 100;
+    const dead = new simulator.CombatUnit();
+    dead.isPlayer = true;
+    dead.combatDetails.currentHitpoints = 0;
+    const combat = new simulator.CombatSimulator([player, ally, dead], null, null);
+    const random = Math.random;
+    Math.random = () => 0;
+    try {
+        assert.equal(combat.checkParry([player, ally, dead]), player);
+        assert.equal(ally.combatDetails.currentHitpoints, 200);
+        assert.equal(player.combatDetails.currentHitpoints, 900);
+        assert.equal(dead.combatDetails.currentHitpoints, 0);
+        assert.equal(combat.simResult.hitpointsGained.player2.parry, 100);
+    } finally {
+        Math.random = random;
+    }
+});
+
+test("constellation temple wave 50 boss charges and casts meteor shower", () => {
+    const zone = new simulator.Zone("/actions/combat/constellation_temple", 0);
+    zone.encountersKilled = 50;
+    const [boss] = zone.getNextWave();
+    assert.equal(boss.hrid, "/monsters/orion");
+    boss.updateCombatDetails();
+    boss.reset();
+    const meteor = boss.abilities.find((ability) => ability.hrid === "/abilities/meteor_shower");
+    assert.ok(meteor);
+    assert.equal(meteor.isCharged, true);
+    for (const ability of boss.abilities) ability.lastUsed = 0;
+    meteor.lastUsed = -1e12;
+
+    const player = new simulator.Player();
+    player.hrid = "player1";
+    player.updateCombatDetails();
+    player.reset();
+    player.combatDetails.currentHitpoints = 100000;
+    const combat = new simulator.CombatSimulator([player], zone, null);
+    combat.enemies = [boss];
+    combat.simulationTime = 0;
+    const random = Math.random;
+    Math.random = () => 0;
+    try {
+        combat.addNextAttackEvent(boss);
+        const event = combat.eventQueue.getNextEvent();
+        assert.equal(event.ability, meteor);
+        assert.equal(boss.isCharging, true);
+        combat.processEvent(event);
+        assert.ok(combat.simResult.attacks[boss.hrid][player.hrid][meteor.hrid]);
+    } finally {
+        Math.random = random;
+    }
+});
+
 test("equipment and talisman caches match a fresh recalculation after input edits", () => {
     const [itemHrid, item] = Object.entries(simulator.itemDetailMap).find(([, candidate]) =>
         candidate.equipmentDetail?.type
@@ -153,7 +279,7 @@ test("fortify uses the highest active grade and refreshes up to three defense st
     player.updateCombatDetails();
     assert.equal(player.combatDetails.combatStats.fortify, 0);
 
-    player.equipment["/equipment_types/belt"] = new simulator.Equipment("/items/large_talisman_belt", 0);
+    player.equipment["/equipment_types/belt"] = new simulator.Equipment("/items/talisman_belt", 0);
     player.updateCombatDetails();
     const power = player.equipment["/equipment_types/belt"].getCombatStat("talismanPower");
     const perStack = 0.04 * (1 + power);
@@ -343,7 +469,7 @@ test("shield bash zero-damage buffs follow the test-server implementation", () =
 test("fortify triggers on enemy attack attempts and retaliation attempts, but not lethal targets", () => {
     const player = new simulator.Player();
     player.hrid = "player1";
-    player.equipment["/equipment_types/belt"] = new simulator.Equipment("/items/large_talisman_belt", 0);
+    player.equipment["/equipment_types/belt"] = new simulator.Equipment("/items/talisman_belt", 0);
     player.talismanModifiers = [{ modifierHrid: "/talisman_modifiers/fortify", gradeIndex: 5 }];
     player.updateCombatDetails();
     const enemy = new simulator.CombatUnit();
@@ -394,7 +520,7 @@ test("fortify reduces actual hit damage and expires after death and revival or r
     const player = new simulator.Player();
     player.hrid = "player1";
     player.defenseLevel = 100;
-    player.equipment["/equipment_types/belt"] = new simulator.Equipment("/items/large_talisman_belt", 0);
+    player.equipment["/equipment_types/belt"] = new simulator.Equipment("/items/talisman_belt", 0);
     player.talismanModifiers = [{ modifierHrid: "/talisman_modifiers/fortify", gradeIndex: 5 }];
     player.updateCombatDetails();
     const enemy = new simulator.CombatUnit();

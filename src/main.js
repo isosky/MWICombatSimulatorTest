@@ -498,6 +498,7 @@ function initEquipmentSelect(equipmentType) {
     for (const equipment of Object.values(gameEquipment)) {
         let opt = new Option(equipment.name, equipment.hrid);
         opt.setAttribute("data-i18n", "itemNames." + equipment.hrid);
+        opt.setAttribute("data-i18n-default", equipment.name);
         selectElement.add(opt);
     }
 
@@ -3178,6 +3179,10 @@ function showHitpointsGained(simResult, playerToDisplay) {
             case "lifesteal":
                 sourceText = "Life Steal";
                 sourceFullHrid = "combatStats.lifeSteal";
+                break;
+            case "parry":
+                sourceText = "Parry Heal";
+                sourceFullHrid = "common:simulationResults.parryHeal";
                 break;
             case "bloom":
                 sourceText = "Bloom";
@@ -5978,7 +5983,7 @@ function updateContent() {
     document.querySelectorAll('[data-i18n]').forEach(function (element) {
         const key = element.getAttribute('data-i18n');
         if (key) {
-            element.textContent = i18next.t(key);
+            element.textContent = i18next.t(key, { defaultValue: element.dataset.i18nDefault || key });
         }
     });
 
@@ -5992,7 +5997,7 @@ function updateContent() {
     document.querySelectorAll('option[data-i18n]').forEach(function (element) {
         const key = element.getAttribute('data-i18n');
         if (key) {
-            element.textContent = i18next.t(key);
+            element.textContent = i18next.t(key, { defaultValue: element.dataset.i18nDefault || key });
         }
     });
 }

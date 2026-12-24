@@ -1,24 +1,21 @@
 const path = require('path');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
-module.exports = (env = {}) => {
-  const useStableMain = env['stable-main'];
+module.exports = () => {
   return {
     entry: './src/main.js',
     output: {
       path: path.resolve(__dirname, 'dist'),
       filename: 'bundle.js',
+      publicPath: './',
       clean: true,
     },
     mode: 'development',
     devtool: 'source-map',
     devServer: {
       static: {
-        directory: path.join(__dirname, useStableMain ? 'docs' : 'dist'),
+        directory: path.join(__dirname, 'dist'),
       },
-      devMiddleware: useStableMain ? {
-        publicPath: '/test/',
-      } : undefined,
       compress: true,
       port: 9000,
       open: true,
@@ -32,7 +29,6 @@ module.exports = (env = {}) => {
           { from: path.resolve(__dirname, 'src/talismanTooltips.js'), to: 'js/talismanTooltips.js' },
           { from: path.resolve(__dirname, 'locales'), to: 'locales' },
           { from: path.resolve(__dirname, 'src/assets/drop-items.svg'), to: 'assets/drop-items.svg' },
-          ...(useStableMain ? [] : [{ from: path.resolve(__dirname, 'docs/test'), to: 'test' }]),
         ],
       }),
     ],
