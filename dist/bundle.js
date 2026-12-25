@@ -4117,16 +4117,6 @@ module.exports = /*#__PURE__*/JSON.parse('{"2026年12月24日":["更新游戏数
 
 /***/ }),
 
-/***/ "./src/assets/drop-item-icons.json":
-/*!*****************************************!*\
-  !*** ./src/assets/drop-item-icons.json ***!
-  \*****************************************/
-/***/ ((module) => {
-
-module.exports = /*#__PURE__*/JSON.parse('["abyssal_essence","advanced_attack_charm","advanced_defense_charm","advanced_intelligence_charm","advanced_magic_charm","advanced_melee_charm","advanced_ranged_charm","advanced_stamina_charm","amber","amethyst","apple","apple_gummy","aqua_arrow","aqua_essence","arcane_log","azure_cheese","bamboo_branch","bamboo_fabric","basic_attack_charm","basic_defense_charm","basic_intelligence_charm","basic_magic_charm","basic_melee_charm","basic_ranged_charm","basic_stamina_charm","bear_essence","beast_hide","berserk","birch_log","black_bear_fluff","black_tea_leaf","blackberry","blue_key_fragment","blueberry","brown_key_fragment","burble_cheese","burble_milk","burble_tea_leaf","burning_key_fragment","cedar_log","centaur_hoof","cheese","chrono_sphere","cleave","cocoon","coin","colossus_core","cotton","cotton_fabric","crab_pincer","crimson_cheese","crimson_milk","critical_aura","dark_key_fragment","demonic_core","dragon_fruit","dragon_fruit_gummy","egg","elemental_affinity","elusiveness","emp_tea_leaf","entangle","eye_of_the_watcher","eyessence","fierce_aura","fireball","firestorm","flame_arrow","flame_blast","flaming_cloth","flax","frenzy","frost_sphere","frost_surge","garnet","gator_vest","ginkgo_log","gobo_boomstick","gobo_defender","gobo_essence","gobo_hide","gobo_rag","gobo_shooter","gobo_slasher","gobo_smasher","gobo_stabber","goggles","golem_essence","green_key_fragment","green_tea_leaf","grizzly_bear_fluff","guardian_aura","heal","holy_milk","ice_spear","icy_cloth","impale","infernal_ember","insanity","invincible","jade","jungle_essence","large_treasure_chest","linen_fabric","living_granite","log","luna_wing","magnet","magnifying_glass","maim","marine_scale","marsberry","medium_treasure_chest","minor_heal","mooberry","moolong_tea_leaf","moonstone","mystic_aura","natures_veil","orange","orange_gummy","orange_key_fragment","panda_fluff","peach","peach_gummy","pearl","plum","plum_gummy","poke","polar_bear_fluff","precision","provoke","puncture","purple_key_fragment","purpleheart_log","quick_aid","quick_shot","radiant_fiber","rain_of_arrows","rainbow_milk","red_panda_fluff","red_tea_leaf","redwood_log","rejuvenate","reptile_hide","revenant_anima","revive","rough_hide","scratch","shoebill_feather","silencing_shot","silk_fabric","smack","small_treasure_chest","snail_shell","snake_fang","sorcerer_essence","sorcerers_sole","soul_fragment","spaceberry","speed_aura","spike_shell","stalactite_shard","star_fruit","steady_shot","stone_key_fragment","strawberry","stunning_blow","sugar","swamp_essence","sweep","taunt","tome_of_healing","tome_of_the_elements","toughness","toxic_pollen","treant_bark","turtle_shell","twilight_essence","umbral_hide","umbral_leather","vampire_fang","vampirism","verdant_cheese","water_strike","werewolf_claw","wheat","white_key_fragment"]');
-
-/***/ }),
-
 /***/ "./src/combatsimulator/data/abilityDetailMap.json":
 /*!********************************************************!*\
   !*** ./src/combatsimulator/data/abilityDetailMap.json ***!
@@ -4395,29 +4385,27 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _combatsimulator_player_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./combatsimulator/player.js */ "./src/combatsimulator/player.js");
 /* harmony import */ var _combatsimulator_data_abilityDetailMap_json__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./combatsimulator/data/abilityDetailMap.json */ "./src/combatsimulator/data/abilityDetailMap.json");
 /* harmony import */ var _combatsimulator_data_itemDetailMap_json__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./combatsimulator/data/itemDetailMap.json */ "./src/combatsimulator/data/itemDetailMap.json");
-/* harmony import */ var _assets_drop_item_icons_json__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./assets/drop-item-icons.json */ "./src/assets/drop-item-icons.json");
-/* harmony import */ var _combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./combatsimulator/data/houseRoomDetailMap.json */ "./src/combatsimulator/data/houseRoomDetailMap.json");
-/* harmony import */ var _combatsimulator_ability_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./combatsimulator/ability.js */ "./src/combatsimulator/ability.js");
-/* harmony import */ var _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./combatsimulator/consumable.js */ "./src/combatsimulator/consumable.js");
-/* harmony import */ var _combatsimulator_houseRoom__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./combatsimulator/houseRoom */ "./src/combatsimulator/houseRoom.js");
-/* harmony import */ var _combatsimulator_data_combatTriggerDependencyDetailMap_json__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./combatsimulator/data/combatTriggerDependencyDetailMap.json */ "./src/combatsimulator/data/combatTriggerDependencyDetailMap.json");
-/* harmony import */ var _combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./combatsimulator/data/combatTriggerConditionDetailMap.json */ "./src/combatsimulator/data/combatTriggerConditionDetailMap.json");
-/* harmony import */ var _combatsimulator_data_combatTriggerComparatorDetailMap_json__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./combatsimulator/data/combatTriggerComparatorDetailMap.json */ "./src/combatsimulator/data/combatTriggerComparatorDetailMap.json");
-/* harmony import */ var _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./combatsimulator/data/abilitySlotsLevelRequirementList.json */ "./src/combatsimulator/data/abilitySlotsLevelRequirementList.json");
-/* harmony import */ var _combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./combatsimulator/data/actionDetailMap.json */ "./src/combatsimulator/data/actionDetailMap.json");
-/* harmony import */ var _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./combatsimulator/data/combatMonsterDetailMap.json */ "./src/combatsimulator/data/combatMonsterDetailMap.json");
-/* harmony import */ var _combatsimulator_data_damageTypeDetailMap_json__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./combatsimulator/data/damageTypeDetailMap.json */ "./src/combatsimulator/data/damageTypeDetailMap.json");
-/* harmony import */ var _combatsimulator_data_combatStyleDetailMap_json__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./combatsimulator/data/combatStyleDetailMap.json */ "./src/combatsimulator/data/combatStyleDetailMap.json");
-/* harmony import */ var _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./combatsimulator/data/openableLootDropMap.json */ "./src/combatsimulator/data/openableLootDropMap.json");
-/* harmony import */ var _combatsimulator_data_achievementTierDetailMap_json__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./combatsimulator/data/achievementTierDetailMap.json */ "./src/combatsimulator/data/achievementTierDetailMap.json");
-/* harmony import */ var _combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./combatsimulator/data/achievementDetailMap.json */ "./src/combatsimulator/data/achievementDetailMap.json");
-/* harmony import */ var _combatsimulator_data_talismanModifierDetailMap_json__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./combatsimulator/data/talismanModifierDetailMap.json */ "./src/combatsimulator/data/talismanModifierDetailMap.json");
-/* harmony import */ var _simulationResultTools__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./simulationResultTools */ "./src/simulationResultTools.js");
-/* harmony import */ var _consumablePresets__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./consumablePresets */ "./src/consumablePresets.js");
-/* harmony import */ var _talismanPoolUI__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./talismanPoolUI */ "./src/talismanPoolUI.js");
-/* harmony import */ var _talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./talismanPoolPresets */ "./src/talismanPoolPresets.js");
-/* harmony import */ var _patchNote_json__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../patchNote.json */ "./patchNote.json");
-
+/* harmony import */ var _combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./combatsimulator/data/houseRoomDetailMap.json */ "./src/combatsimulator/data/houseRoomDetailMap.json");
+/* harmony import */ var _combatsimulator_ability_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./combatsimulator/ability.js */ "./src/combatsimulator/ability.js");
+/* harmony import */ var _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./combatsimulator/consumable.js */ "./src/combatsimulator/consumable.js");
+/* harmony import */ var _combatsimulator_houseRoom__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./combatsimulator/houseRoom */ "./src/combatsimulator/houseRoom.js");
+/* harmony import */ var _combatsimulator_data_combatTriggerDependencyDetailMap_json__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./combatsimulator/data/combatTriggerDependencyDetailMap.json */ "./src/combatsimulator/data/combatTriggerDependencyDetailMap.json");
+/* harmony import */ var _combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./combatsimulator/data/combatTriggerConditionDetailMap.json */ "./src/combatsimulator/data/combatTriggerConditionDetailMap.json");
+/* harmony import */ var _combatsimulator_data_combatTriggerComparatorDetailMap_json__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./combatsimulator/data/combatTriggerComparatorDetailMap.json */ "./src/combatsimulator/data/combatTriggerComparatorDetailMap.json");
+/* harmony import */ var _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./combatsimulator/data/abilitySlotsLevelRequirementList.json */ "./src/combatsimulator/data/abilitySlotsLevelRequirementList.json");
+/* harmony import */ var _combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./combatsimulator/data/actionDetailMap.json */ "./src/combatsimulator/data/actionDetailMap.json");
+/* harmony import */ var _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./combatsimulator/data/combatMonsterDetailMap.json */ "./src/combatsimulator/data/combatMonsterDetailMap.json");
+/* harmony import */ var _combatsimulator_data_damageTypeDetailMap_json__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./combatsimulator/data/damageTypeDetailMap.json */ "./src/combatsimulator/data/damageTypeDetailMap.json");
+/* harmony import */ var _combatsimulator_data_combatStyleDetailMap_json__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./combatsimulator/data/combatStyleDetailMap.json */ "./src/combatsimulator/data/combatStyleDetailMap.json");
+/* harmony import */ var _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./combatsimulator/data/openableLootDropMap.json */ "./src/combatsimulator/data/openableLootDropMap.json");
+/* harmony import */ var _combatsimulator_data_achievementTierDetailMap_json__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./combatsimulator/data/achievementTierDetailMap.json */ "./src/combatsimulator/data/achievementTierDetailMap.json");
+/* harmony import */ var _combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./combatsimulator/data/achievementDetailMap.json */ "./src/combatsimulator/data/achievementDetailMap.json");
+/* harmony import */ var _combatsimulator_data_talismanModifierDetailMap_json__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./combatsimulator/data/talismanModifierDetailMap.json */ "./src/combatsimulator/data/talismanModifierDetailMap.json");
+/* harmony import */ var _simulationResultTools__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./simulationResultTools */ "./src/simulationResultTools.js");
+/* harmony import */ var _consumablePresets__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./consumablePresets */ "./src/consumablePresets.js");
+/* harmony import */ var _talismanPoolUI__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./talismanPoolUI */ "./src/talismanPoolUI.js");
+/* harmony import */ var _talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./talismanPoolPresets */ "./src/talismanPoolPresets.js");
+/* harmony import */ var _patchNote_json__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../patchNote.json */ "./patchNote.json");
 
 
 
@@ -4591,7 +4579,7 @@ function updateRefinementControls() {
 function initTalismanModifierSection() {
     const tableBody = document.getElementById("talismanModifierRows");
     const supportedStats = new Set(_combatsimulator_player_js__WEBPACK_IMPORTED_MODULE_1__["default"].combatEquipmentStats);
-    const combatModifiers = Object.values(_combatsimulator_data_talismanModifierDetailMap_json__WEBPACK_IMPORTED_MODULE_20__)
+    const combatModifiers = Object.values(_combatsimulator_data_talismanModifierDetailMap_json__WEBPACK_IMPORTED_MODULE_19__)
         .filter((modifier) => modifier.talismanTypeHrid == "/talisman_types/combat")
         .filter((modifier) => modifier.keys.every((key) => {
             const stat = key.charAt(0).toLowerCase() + key.slice(1);
@@ -4673,7 +4661,7 @@ function renderTalismanPresetOptions(selectedName) {
 }
 
 function saveTalismanPoolResult(name, selections) {
-    const presets = (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__.readNamedPoolPresets)(localStorage, TALISMAN_PRESETS_STORAGE_KEY);
+    const presets = (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__.readNamedPoolPresets)(localStorage, TALISMAN_PRESETS_STORAGE_KEY);
     if (presets.some((preset) => !Array.isArray(preset.selections))) {
         throw new Error("Invalid saved talisman presets.");
     }
@@ -4682,7 +4670,7 @@ function saveTalismanPoolResult(name, selections) {
     if (!exists && presets.length >= MAX_TALISMAN_PRESETS) {
         throw new Error(i18next.t("talismanPresets.limitReached"));
     }
-    (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__.writeNamedPoolPreset)(localStorage, TALISMAN_PRESETS_STORAGE_KEY, { name, selections });
+    (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__.writeNamedPoolPreset)(localStorage, TALISMAN_PRESETS_STORAGE_KEY, { name, selections });
     renderTalismanPresetOptions(name);
     return true;
 }
@@ -4750,7 +4738,7 @@ function renderTalismanTeamPresetOptions(selectedName = "") {
     const select = document.getElementById("selectTalismanTeamPreset");
     const notice = document.getElementById("talismanTeamPresetNotice");
     try {
-        const presets = (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__.readNamedPoolPresets)(localStorage, _talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__.TEAM_PRESETS_KEY);
+        const presets = (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__.readNamedPoolPresets)(localStorage, _talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__.TEAM_PRESETS_KEY);
         document.getElementById("talismanLegacyTeamPresetPanel").hidden = presets.length === 0;
         const value = selectedName || select.value;
         select.replaceChildren(select.options[0]);
@@ -4783,11 +4771,11 @@ function initTalismanTeamPresetControls() {
     });
     document.getElementById("buttonLoadTalismanTeamPreset").addEventListener("click", () => {
         try {
-            const preset = (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__.readNamedPoolPresets)(localStorage, _talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__.TEAM_PRESETS_KEY)
+            const preset = (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__.readNamedPoolPresets)(localStorage, _talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__.TEAM_PRESETS_KEY)
                 .find((entry) => entry.name === select.value);
             if (!preset) throw new Error("Saved team talisman preset not found.");
             const modifierSelect = document.querySelector("#talismanModifierRows select");
-            (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__.validateTeamPreset)(preset, new Set([...modifierSelect.options].map((option) => option.value).filter(Boolean)));
+            (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__.validateTeamPreset)(preset, new Set([...modifierSelect.options].map((option) => option.value).filter(Boolean)));
             const updates = new Map();
             for (const entry of preset.players) {
                 const id = entry.hrid.substring(6);
@@ -4814,7 +4802,7 @@ function initTalismanTeamPresetControls() {
     });
     document.getElementById("buttonDeleteTalismanTeamPreset").addEventListener("click", () => {
         try {
-            (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__.deleteNamedPoolPreset)(localStorage, _talismanPoolPresets__WEBPACK_IMPORTED_MODULE_24__.TEAM_PRESETS_KEY, select.value);
+            (0,_talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__.deleteNamedPoolPreset)(localStorage, _talismanPoolPresets__WEBPACK_IMPORTED_MODULE_23__.TEAM_PRESETS_KEY, select.value);
             select.value = "";
             renderTalismanTeamPresetOptions();
             showNotice(i18next.t("common:talismanPool.presetDeleted"));
@@ -4862,7 +4850,7 @@ function updateTalismanModifierDisplays() {
 
         const modifierHrid = row.cells[0].querySelector("select").value;
         const gradeIndex = Number(row.cells[1].querySelector("select").value);
-        const modifier = _combatsimulator_data_talismanModifierDetailMap_json__WEBPACK_IMPORTED_MODULE_20__[modifierHrid];
+        const modifier = _combatsimulator_data_talismanModifierDetailMap_json__WEBPACK_IMPORTED_MODULE_19__[modifierHrid];
         if (!modifier) {
             row.cells[2].textContent = rowIsAvailable ? "" : "未生效";
             if (!rowIsAvailable) {
@@ -4921,7 +4909,7 @@ function initEquipmentSelect(equipmentType) {
 function initHouseRoomsModal() {
     let houseRoomsList = document.getElementById("houseRoomsList");
     let newChildren = [];
-    let houseRooms = Object.values(_combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_5__).sort((a, b) => a.sortIndex - b.sortIndex);
+    let houseRooms = Object.values(_combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_4__).sort((a, b) => a.sortIndex - b.sortIndex);
     player.houseRooms = {};
 
     for (const room of Object.values(houseRooms)) {
@@ -4965,7 +4953,7 @@ function createHouseInput(hrid) {
 }
 
 function refreshAchievementStatics() {
-    let tierMap = Object.values(_combatsimulator_data_achievementTierDetailMap_json__WEBPACK_IMPORTED_MODULE_18__).sort((a, b) => a.sortIndex - b.sortIndex);
+    let tierMap = Object.values(_combatsimulator_data_achievementTierDetailMap_json__WEBPACK_IMPORTED_MODULE_17__).sort((a, b) => a.sortIndex - b.sortIndex);
     for (const tier of Object.values(tierMap)) {
         const checks = document.querySelectorAll(`input[data-achievement-hrid][data-tier="${tier.sortIndex}"]`);
         const done = Array.from(checks).filter(cb => cb.checked).length;
@@ -4990,9 +4978,9 @@ function initAchievementsModal() {
     let newChildren = [];
     player.achievements = {};
 
-    let tierMap = Object.values(_combatsimulator_data_achievementTierDetailMap_json__WEBPACK_IMPORTED_MODULE_18__).sort((a, b) => a.sortIndex - b.sortIndex);
+    let tierMap = Object.values(_combatsimulator_data_achievementTierDetailMap_json__WEBPACK_IMPORTED_MODULE_17__).sort((a, b) => a.sortIndex - b.sortIndex);
     for (const tier of Object.values(tierMap)) {
-        let detailMap = Object.values(_combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_19__).filter((detail) => detail.tierHrid == tier.hrid).sort((a, b) => a.sortIndex - b.sortIndex);
+        let detailMap = Object.values(_combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_18__).filter((detail) => detail.tierHrid == tier.hrid).sort((a, b) => a.sortIndex - b.sortIndex);
         let detailMapCount = detailMap.length;
         if (detailMapCount <= 0) continue;
 
@@ -5253,11 +5241,11 @@ function updateCombatStatsUI() {
     let combatStyleElement = document.getElementById("combatStat_combatStyleHrid");
     let combatStyle = player.combatDetails.combatStats.combatStyleHrid;
     combatStyleElement.setAttribute("data-i18n", "combatStyleNames." + combatStyle);
-    combatStyleElement.innerHTML = _combatsimulator_data_combatStyleDetailMap_json__WEBPACK_IMPORTED_MODULE_16__[combatStyle].name;
+    combatStyleElement.innerHTML = _combatsimulator_data_combatStyleDetailMap_json__WEBPACK_IMPORTED_MODULE_15__[combatStyle].name;
     renderFinalOnly(combatStyleElement);
 
     let damageTypeElement = document.getElementById("combatStat_damageType");
-    let damageType = _combatsimulator_data_damageTypeDetailMap_json__WEBPACK_IMPORTED_MODULE_15__[player.combatDetails.combatStats.damageType];
+    let damageType = _combatsimulator_data_damageTypeDetailMap_json__WEBPACK_IMPORTED_MODULE_14__[player.combatDetails.combatStats.damageType];
     damageTypeElement.setAttribute("data-i18n", "damageTypeNames." + damageType.hrid);
     damageTypeElement.innerHTML = damageType.name;
     renderFinalOnly(damageTypeElement);
@@ -5536,7 +5524,7 @@ function initConsumablePresets() {
         console.error("Could not use consumable presets.", error);
         setNotice(text("error", "Could not read, save, or apply the preset."), true);
     };
-    const writeStorage = (storage) => localStorage.setItem(_consumablePresets__WEBPACK_IMPORTED_MODULE_22__.CONSUMABLE_PRESET_STORAGE_KEY, JSON.stringify(storage));
+    const writeStorage = (storage) => localStorage.setItem(_consumablePresets__WEBPACK_IMPORTED_MODULE_21__.CONSUMABLE_PRESET_STORAGE_KEY, JSON.stringify(storage));
     const targetChecks = [];
     for (let index = 1; index <= 5; index++) {
         const label = document.createElement("label");
@@ -5576,7 +5564,7 @@ function initConsumablePresets() {
                 ? i18next.t(`itemNames.${hrid}`, { defaultValue: _combatsimulator_data_itemDetailMap_json__WEBPACK_IMPORTED_MODULE_3__[hrid]?.name || hrid })
                 : _combatsimulator_data_itemDetailMap_json__WEBPACK_IMPORTED_MODULE_3__[hrid]?.name || hrid;
         };
-        for (let index = 1; index <= _consumablePresets__WEBPACK_IMPORTED_MODULE_22__.CONSUMABLE_PRESET_COUNT; index++) {
+        for (let index = 1; index <= _consumablePresets__WEBPACK_IMPORTED_MODULE_21__.CONSUMABLE_PRESET_COUNT; index++) {
             const group = String(index);
             const preset = storage.food[group];
             const row = document.createElement("div");
@@ -5593,10 +5581,10 @@ function initConsumablePresets() {
             save.setAttribute("aria-label", `${text("save", "Save")} #${group}`);
             save.addEventListener("click", () => {
                 try {
-                    const latest = (0,_consumablePresets__WEBPACK_IMPORTED_MODULE_22__.readConsumablePresetStorage)(localStorage);
+                    const latest = (0,_consumablePresets__WEBPACK_IMPORTED_MODULE_21__.readConsumablePresetStorage)(localStorage);
                     latest.food[group] = {
-                        foods: Array.from({ length: _consumablePresets__WEBPACK_IMPORTED_MODULE_22__.CONSUMABLE_SLOT_COUNT }, (_, i) => document.getElementById(`selectFood_${i}`).value),
-                        drinks: Array.from({ length: _consumablePresets__WEBPACK_IMPORTED_MODULE_22__.CONSUMABLE_SLOT_COUNT }, (_, i) => document.getElementById(`selectDrink_${i}`).value),
+                        foods: Array.from({ length: _consumablePresets__WEBPACK_IMPORTED_MODULE_21__.CONSUMABLE_SLOT_COUNT }, (_, i) => document.getElementById(`selectFood_${i}`).value),
+                        drinks: Array.from({ length: _consumablePresets__WEBPACK_IMPORTED_MODULE_21__.CONSUMABLE_SLOT_COUNT }, (_, i) => document.getElementById(`selectDrink_${i}`).value),
                     };
                     writeStorage(latest);
                     renderRows(latest);
@@ -5612,9 +5600,9 @@ function initConsumablePresets() {
             load.setAttribute("aria-label", `${text("load", "Load")} #${group}`);
             load.addEventListener("click", () => {
                 try {
-                    const selected = (0,_consumablePresets__WEBPACK_IMPORTED_MODULE_22__.readConsumablePresetStorage)(localStorage).food[group];
+                    const selected = (0,_consumablePresets__WEBPACK_IMPORTED_MODULE_21__.readConsumablePresetStorage)(localStorage).food[group];
                     for (const [type, values] of [["Food", selected.foods], ["Drink", selected.drinks]]) {
-                        for (let i = 0; i < _consumablePresets__WEBPACK_IMPORTED_MODULE_22__.CONSUMABLE_SLOT_COUNT; i++) {
+                        for (let i = 0; i < _consumablePresets__WEBPACK_IMPORTED_MODULE_21__.CONSUMABLE_SLOT_COUNT; i++) {
                             const select = document.getElementById(`select${type}_${i}`);
                             if (![...select.options].some((option) => option.value === values[i])) {
                                 setNotice(text("unavailable", "This preset contains an unavailable food or drink."), true);
@@ -5628,11 +5616,11 @@ function initConsumablePresets() {
                     for (const id of playerIds) {
                         if (id !== currentPlayerTabId) {
                             const data = JSON.parse(playerDataMap[id]);
-                            updates.set(id, JSON.stringify((0,_consumablePresets__WEBPACK_IMPORTED_MODULE_22__.applyConsumablePresetToPlayer)(data, selected, _combatsimulator_data_itemDetailMap_json__WEBPACK_IMPORTED_MODULE_3__)));
+                            updates.set(id, JSON.stringify((0,_consumablePresets__WEBPACK_IMPORTED_MODULE_21__.applyConsumablePresetToPlayer)(data, selected, _combatsimulator_data_itemDetailMap_json__WEBPACK_IMPORTED_MODULE_3__)));
                         }
                     }
                     if (playerIds.includes(currentPlayerTabId)) {
-                        for (let i = 0; i < _consumablePresets__WEBPACK_IMPORTED_MODULE_22__.CONSUMABLE_SLOT_COUNT; i++) {
+                        for (let i = 0; i < _consumablePresets__WEBPACK_IMPORTED_MODULE_21__.CONSUMABLE_SLOT_COUNT; i++) {
                             document.getElementById(`selectFood_${i}`).value = selected.foods[i];
                             document.getElementById(`selectDrink_${i}`).value = selected.drinks[i];
                         }
@@ -5662,7 +5650,7 @@ function initConsumablePresets() {
     };
 
     try {
-        const storage = (0,_consumablePresets__WEBPACK_IMPORTED_MODULE_22__.readConsumablePresetStorage)(localStorage);
+        const storage = (0,_consumablePresets__WEBPACK_IMPORTED_MODULE_21__.readConsumablePresetStorage)(localStorage);
         panel.open = storage.panelState.isOpen;
         renderRows(storage);
     } catch (error) {
@@ -5673,7 +5661,7 @@ function initConsumablePresets() {
         if (panel.open === lastOpen) return;
         lastOpen = panel.open;
         try {
-            const storage = (0,_consumablePresets__WEBPACK_IMPORTED_MODULE_22__.readConsumablePresetStorage)(localStorage);
+            const storage = (0,_consumablePresets__WEBPACK_IMPORTED_MODULE_21__.readConsumablePresetStorage)(localStorage);
             storage.panelState.isOpen = panel.open;
             writeStorage(storage);
             if (panel.open) renderRows(storage);
@@ -5683,7 +5671,7 @@ function initConsumablePresets() {
     });
     i18next.on("languageChanged", () => {
         try {
-            renderRows((0,_consumablePresets__WEBPACK_IMPORTED_MODULE_22__.readConsumablePresetStorage)(localStorage));
+            renderRows((0,_consumablePresets__WEBPACK_IMPORTED_MODULE_21__.readConsumablePresetStorage)(localStorage));
         } catch (error) {
             reportError(error);
         }
@@ -5742,9 +5730,9 @@ function updateAbilityUI() {
         let inputElement = document.getElementById("inputAbilityLevel_" + i);
         let triggerButton = document.getElementById("buttonAbilityTrigger_" + i);
 
-        selectElement.disabled = player.intelligenceLevel < _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_12__[i + 1];
-        inputElement.disabled = player.intelligenceLevel < _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_12__[i + 1];
-        triggerButton.disabled = player.intelligenceLevel < _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_12__[i + 1] || !main_abilities[i];
+        selectElement.disabled = player.intelligenceLevel < _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_11__[i + 1];
+        inputElement.disabled = player.intelligenceLevel < _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_11__[i + 1];
+        triggerButton.disabled = player.intelligenceLevel < _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_11__[i + 1] || !main_abilities[i];
         let moveUpButton = document.getElementById("selectAbilityMoveUp_" + i);
         let moveDownButton = document.getElementById("selectAbilityMoveDown_" + i);
         moveUpButton.onclick = () => swapAbilityOrder(i, -1);
@@ -5972,7 +5960,7 @@ function updateTriggerModal() {
 
         triggerComparatorSelect.value = modalTriggers[i].comparatorHrid;
 
-        if (_combatsimulator_data_combatTriggerComparatorDetailMap_json__WEBPACK_IMPORTED_MODULE_11__[modalTriggers[i].comparatorHrid].allowValue) {
+        if (_combatsimulator_data_combatTriggerComparatorDetailMap_json__WEBPACK_IMPORTED_MODULE_10__[modalTriggers[i].comparatorHrid].allowValue) {
             showElement(triggerValueInput);
             triggerValueInput.value = modalTriggers[i].value;
         } else {
@@ -5990,7 +5978,7 @@ function fillTriggerDependencySelect(element) {
     element.length = 0;
     element.add(new Option("", ""));
 
-    for (const dependency of Object.values(_combatsimulator_data_combatTriggerDependencyDetailMap_json__WEBPACK_IMPORTED_MODULE_9__).sort(
+    for (const dependency of Object.values(_combatsimulator_data_combatTriggerDependencyDetailMap_json__WEBPACK_IMPORTED_MODULE_8__).sort(
         (a, b) => a.sortIndex - b.sortIndex
     )) {
         let opt = new Option(dependency.name, dependency.hrid);
@@ -6000,13 +5988,13 @@ function fillTriggerDependencySelect(element) {
 }
 
 function fillTriggerConditionSelect(element, dependencyHrid) {
-    let dependency = _combatsimulator_data_combatTriggerDependencyDetailMap_json__WEBPACK_IMPORTED_MODULE_9__[dependencyHrid];
+    let dependency = _combatsimulator_data_combatTriggerDependencyDetailMap_json__WEBPACK_IMPORTED_MODULE_8__[dependencyHrid];
 
     let conditions;
     if (dependency.isSingleTarget) {
-        conditions = Object.values(_combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_10__).filter((condition) => condition.isSingleTarget);
+        conditions = Object.values(_combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_9__).filter((condition) => condition.isSingleTarget);
     } else {
-        conditions = Object.values(_combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_10__).filter((condition) => condition.isMultiTarget);
+        conditions = Object.values(_combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_9__).filter((condition) => condition.isMultiTarget);
     }
 
     element.length = 0;
@@ -6020,9 +6008,9 @@ function fillTriggerConditionSelect(element, dependencyHrid) {
 }
 
 function fillTriggerComparatorSelect(element, conditionHrid) {
-    let condition = _combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_10__[conditionHrid];
+    let condition = _combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_9__[conditionHrid];
 
-    let comparators = condition.allowedComparatorHrids.map((hrid) => _combatsimulator_data_combatTriggerComparatorDetailMap_json__WEBPACK_IMPORTED_MODULE_11__[hrid]);
+    let comparators = condition.allowedComparatorHrids.map((hrid) => _combatsimulator_data_combatTriggerComparatorDetailMap_json__WEBPACK_IMPORTED_MODULE_10__[hrid]);
 
     element.length = 0;
     element.add(new Option("", ""));
@@ -6052,7 +6040,7 @@ function initZones() {
     let zoneSelect = document.getElementById("selectZone");
 
     // TOOD dungeon wave spawns
-    let gameZones = Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
+    let gameZones = Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_12__)
         .filter((action) => action.type == "/action_types/combat" && action.category != "/action_categories/combat/dungeons")
         .sort((a, b) => a.sortIndex - b.sortIndex);
 
@@ -6077,7 +6065,7 @@ function initZones() {
         }
     });
 
-    let zoneHrids = Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
+    let zoneHrids = Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_12__)
         .filter((action) => action.type == "/action_types/combat" && action.category != "/action_categories/combat/dungeons" && action.combatZoneInfo.fightInfo.randomSpawnInfo.maxSpawnCount > 1)
         .sort((a, b) => a.sortIndex - b.sortIndex)
         .flat();
@@ -6120,7 +6108,7 @@ function initZones() {
         }
     });
 
-    let soloHrids = Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
+    let soloHrids = Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_12__)
         .filter((action) => action.type == "/action_types/combat" && action.category != "/action_categories/combat/dungeons" && action.combatZoneInfo.fightInfo.randomSpawnInfo.maxSpawnCount == 1)
         .sort((a, b) => a.sortIndex - b.sortIndex)
         .flat();
@@ -6152,7 +6140,7 @@ function initZones() {
 function initDungeons() {
     let dungeonSelect = document.getElementById("selectDungeon");
 
-    let gameDungeons = Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
+    let gameDungeons = Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_12__)
         .filter((action) => action.type == "/action_types/combat" && action.category == "/action_categories/combat/dungeons")
         .sort((a, b) => a.sortIndex - b.sortIndex);
 
@@ -6175,7 +6163,7 @@ let isLabyRinthSim = false;
 function initLabyrinth() {
     let labyrinthSelect = document.getElementById("selectLabyrinth");
 
-    let gameLabyrinths = Object.values(_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__)
+    let gameLabyrinths = Object.values(_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
         .filter((monster) => monster.isLabyrinthMonster === true)
         .sort((a, b) => a.sortIndex - b.sortIndex);
 
@@ -6354,7 +6342,7 @@ function showSimulationResult(simResult) {
         renderCombatCharts(simResult);
     }
     const playerHrids = selectedPlayers.map((playerNumber) => `player${playerNumber}`);
-    (0,_simulationResultTools__WEBPACK_IMPORTED_MODULE_21__.setCurrentSimulationResult)(
+    (0,_simulationResultTools__WEBPACK_IMPORTED_MODULE_20__.setCurrentSimulationResult)(
         simResult,
         playerHrids.length ? playerHrids : [playerToDisplay],
         (playerHrid) => simResult.isDungeon
@@ -6816,8 +6804,8 @@ function calcDropMaps(simResult, playerToDisplay, includeRandomDrops = true) {
     for (const monster of monsters) {
         const dropMap = new Map();
         const rareDropMap = new Map();
-        if (_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__[monster].dropTable) {
-            for (const drop of _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__[monster].dropTable) {
+        if (_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__[monster].dropTable) {
+            for (const drop of _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__[monster].dropTable) {
                 if (drop.minDifficultyTier > simResult.difficultyTier) {
                     continue;
                 }
@@ -6828,8 +6816,8 @@ function calcDropMaps(simResult, playerToDisplay, includeRandomDrops = true) {
 
                 dropMap.set(drop.itemHrid, { "dropRate": Math.min(1.0, dropRate * dropRateMultiplier), "number": 0, "dropMin": drop.minCount, "dropMax": drop.maxCount, "noRngDropAmount": 0 });
             }
-            if (_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__[monster].rareDropTable)
-                for (const drop of _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__[monster].rareDropTable) {
+            if (_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__[monster].rareDropTable)
+                for (const drop of _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__[monster].rareDropTable) {
                     if (drop.minDifficultyTier > simResult.difficultyTier) {
                         continue;
                     }
@@ -7143,7 +7131,7 @@ function showKills(simResult, playerToDisplay) {
             let killsPerHour = (simResult.deaths[monster] / hoursSimulated).toFixed(1);
             let monsterRow = createRow(
                 ["col-md-6", "col-md-6 text-end"],
-                [_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__[monster].name, killsPerHour]
+                [_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__[monster].name, killsPerHour]
             );
             monsterRow.firstElementChild.setAttribute("data-i18n", "monsterNames." + monster);
             newChildren.push(monsterRow);
@@ -7254,8 +7242,8 @@ const dropCategoryIcons = {
     "/item_categories/equipment": "⚔️",
     "/item_categories/resource": "💎",
 };
-const dropItemIcons = new Set(_assets_drop_item_icons_json__WEBPACK_IMPORTED_MODULE_4__);
-const dropItemSpriteUrl = new URL("assets/drop-items.svg", document.baseURI).href;
+const dropItemIcons = new Set(["abyssal_essence","acrobatic_hood","acrobatic_hood_refined","acrobats_ribbon","advanced_alchemy_charm","advanced_attack_charm","advanced_beacon","advanced_brewing_charm","advanced_cheesesmithing_charm","advanced_coffee_crate","advanced_cooking_charm","advanced_crafting_charm","advanced_defense_charm","advanced_enhancing_charm","advanced_food_crate","advanced_foraging_charm","advanced_intelligence_charm","advanced_magic_charm","advanced_melee_charm","advanced_milking_charm","advanced_ranged_charm","advanced_shroud","advanced_stamina_charm","advanced_tailoring_charm","advanced_talisman_core","advanced_task_badge","advanced_tea_crate","advanced_torch","advanced_woodcutting_charm","alchemists_bottoms","alchemists_top","alchemy_essence","alchemy_tea","amber","amethyst","anchorbound_plate_body","anchorbound_plate_body_refined","anchorbound_plate_legs","anchorbound_plate_legs_refined","ancient_log","ancient_lumber","apple","apple_gummy","apple_yogurt","aqua_arrow","aqua_aura","aqua_essence","arabica_coffee_bean","arcane_bow","arcane_crossbow","arcane_fire_staff","arcane_log","arcane_lumber","arcane_nature_staff","arcane_shield","arcane_water_staff","artificer_cape","artificer_cape_refined","artisan_tea","attack_coffee","attunement_orb","azure_alembic","azure_boots","azure_brush","azure_buckler","azure_bulwark","azure_cheese","azure_chisel","azure_enhancer","azure_gauntlets","azure_hammer","azure_hatchet","azure_helmet","azure_mace","azure_milk","azure_needle","azure_plate_body","azure_plate_legs","azure_pot","azure_shears","azure_spatula","azure_spear","azure_sword","bag_of_10_cowbells","balance_rune","bamboo_boots","bamboo_branch","bamboo_fabric","bamboo_gloves","bamboo_hat","bamboo_robe_bottoms","bamboo_robe_top","basic_alchemy_charm","basic_attack_charm","basic_beacon","basic_brewing_charm","basic_cheesesmithing_charm","basic_coffee_crate","basic_cooking_charm","basic_crafting_charm","basic_defense_charm","basic_enhancing_charm","basic_food_crate","basic_foraging_charm","basic_intelligence_charm","basic_magic_charm","basic_melee_charm","basic_milking_charm","basic_ranged_charm","basic_shroud","basic_stamina_charm","basic_tailoring_charm","basic_talisman_core","basic_task_badge","basic_tea_crate","basic_torch","basic_woodcutting_charm","bear_essence","beast_boots","beast_bracers","beast_chaps","beast_hide","beast_hood","beast_leather","beast_tunic","berserk","binding_orb","birch_bow","birch_crossbow","birch_fire_staff","birch_log","birch_lumber","birch_nature_staff","birch_shield","birch_water_staff","bishops_codex","bishops_codex_refined","bishops_scroll","black_bear_fluff","black_bear_shoes","black_tea_leaf","blackberry","blackberry_cake","blackberry_donut","blazing_trident","blazing_trident_refined","blessed_tea","blooming_trident","blooming_trident_refined","blue_guild_credit","blue_key_fragment","blueberry","blueberry_cake","blueberry_donut","branch_of_insight","brewers_bottoms","brewers_top","brewing_essence","brewing_tea","broken_anchor","brown_guild_credit","brown_key_fragment","burble_alembic","burble_boots","burble_brush","burble_buckler","burble_bulwark","burble_cheese","burble_chisel","burble_enhancer","burble_gauntlets","burble_hammer","burble_hatchet","burble_helmet","burble_mace","burble_milk","burble_needle","burble_plate_body","burble_plate_legs","burble_pot","burble_shears","burble_spatula","burble_spear","burble_sword","burble_tea_leaf","burning_key_fragment","butter_of_proficiency","catalyst_of_coinification","catalyst_of_decomposition","catalyst_of_transmutation","catalytic_tea","cedar_bow","cedar_crossbow","cedar_fire_staff","cedar_log","cedar_lumber","cedar_nature_staff","cedar_shield","cedar_water_staff","celestial_alembic","celestial_brush","celestial_chisel","celestial_enhancer","celestial_hammer","celestial_hatchet","celestial_needle","celestial_pot","celestial_shears","celestial_spatula","centaur_boots","centaur_hoof","chance_cape","chance_cape_refined","change_rune","channeling_coffee","chaos_rune","chaotic_chain","chaotic_flail","chaotic_flail_refined","cheese","cheese_alembic","cheese_boots","cheese_brush","cheese_buckler","cheese_bulwark","cheese_chisel","cheese_enhancer","cheese_gauntlets","cheese_hammer","cheese_hatchet","cheese_helmet","cheese_mace","cheese_needle","cheese_plate_body","cheese_plate_legs","cheese_pot","cheese_shears","cheese_spatula","cheese_spear","cheese_sword","cheesemakers_bottoms","cheesemakers_top","cheesesmithing_essence","cheesesmithing_tea","chefs_bottoms","chefs_top","chimerical_chest","chimerical_chest_key","chimerical_entry_key","chimerical_essence","chimerical_quiver","chimerical_quiver_refined","chimerical_refinement_chest","chimerical_refinement_shard","chimerical_token","chrono_gloves","chrono_sphere","cleave","cocoa_bean","cocoon","coin","collectors_boots","colossus_core","colossus_plate_body","colossus_plate_legs","constellation_chest","constellation_chest_key","constellation_entry_key","constellation_essence","constellation_refinement_chest","constellation_refinement_shard","constellation_token","cookie","cooking_essence","cooking_tea","corn","corsair_crest","corsair_helmet","corsair_helmet_refined","cotton","cotton_boots","cotton_fabric","cotton_gloves","cotton_hat","cotton_robe_bottoms","cotton_robe_top","cowbell","crab_pincer","crafters_bottoms","crafters_top","crafting_essence","crafting_tea","creation_rune","crimson_alembic","crimson_boots","crimson_brush","crimson_buckler","crimson_bulwark","crimson_cheese","crimson_chisel","crimson_enhancer","crimson_gauntlets","crimson_hammer","crimson_hatchet","crimson_helmet","crimson_mace","crimson_milk","crimson_needle","crimson_plate_body","crimson_plate_legs","crimson_pot","crimson_shears","crimson_spatula","crimson_spear","crimson_sword","crippling_slash","critical_aura","critical_coffee","crushed_amber","crushed_amethyst","crushed_garnet","crushed_jade","crushed_moonstone","crushed_pearl","crushed_philosophers_stone","crushed_sunstone","culinary_cape","culinary_cape_refined","cupcake","cursed_ball","cursed_bow","cursed_bow_refined","dairyhands_bottoms","dairyhands_top","damaged_anchor","dark_key_fragment","defense_coffee","demonic_core","demonic_plate_body","demonic_plate_legs","destruction_rune","dodocamel_gauntlets","dodocamel_gauntlets_refined","dodocamel_plume","donut","dracos_eye","dragon_belt","dragon_claw","dragon_fruit","dragon_fruit_gummy","dragon_fruit_yogurt","dragon_hide","dragon_key_fragment","dragon_leather","dragon_scale","dragon_scale_coffee","earrings_of_armor","earrings_of_critical_strike","earrings_of_essence_find","earrings_of_gathering","earrings_of_rare_find","earrings_of_regeneration","earrings_of_resistance","efficiency_tea","egg","elder_eye","elemental_affinity","elusiveness","emp_tea_leaf","enchanted_chest","enchanted_chest_key","enchanted_cloak","enchanted_cloak_refined","enchanted_entry_key","enchanted_essence","enchanted_gloves","enchanted_refinement_chest","enchanted_refinement_shard","enchanted_token","enhancers_bottoms","enhancers_top","enhancing_essence","enhancing_tea","entangle","eternal_cheese","eternal_milk","ethereal_fabric","ethereal_fiber","excelsa_coffee_bean","exchange_orb","expert_alchemy_charm","expert_attack_charm","expert_beacon","expert_brewing_charm","expert_cheesesmithing_charm","expert_coffee_crate","expert_cooking_charm","expert_crafting_charm","expert_defense_charm","expert_enhancing_charm","expert_food_crate","expert_foraging_charm","expert_intelligence_charm","expert_magic_charm","expert_melee_charm","expert_milking_charm","expert_ranged_charm","expert_shroud","expert_stamina_charm","expert_tailoring_charm","expert_talisman_core","expert_task_badge","expert_tea_crate","expert_torch","expert_woodcutting_charm","explorers_boots","explorers_boots_refined","explorers_compass","explorers_gloves","explorers_gloves_refined","explorers_hat","explorers_hat_refined","explorers_watch","explorers_watch_refined","eye_of_the_watcher","eye_watch","eyessence","fierce_aura","fieriosa_coffee_bean","fighter_necklace","fireball","firestorm","flame_arrow","flame_aura","flame_blast","flaming_cloth","flaming_robe_bottoms","flaming_robe_top","flax","fluffy_red_hat","focus_orb","foragers_bottoms","foragers_top","foraging_essence","foraging_tea","fracturing_impact","frenzy","frost_sphere","frost_staff","frost_surge","furious_spear","furious_spear_refined","garnet","gatherer_cape","gatherer_cape_refined","gathering_tea","gator_vest","gemini_gloves","gemini_gloves_refined","gemini_sigil","giant_pouch","ginkgo_bow","ginkgo_crossbow","ginkgo_fire_staff","ginkgo_log","ginkgo_lumber","ginkgo_nature_staff","ginkgo_shield","ginkgo_water_staff","gluttonous_energy","gluttonous_pouch","gobo_boomstick","gobo_boots","gobo_bracers","gobo_chaps","gobo_defender","gobo_essence","gobo_hide","gobo_hood","gobo_leather","gobo_rag","gobo_shooter","gobo_slasher","gobo_smasher","gobo_stabber","gobo_tunic","goggles","gold_guild_credit","golem_essence","gourmet_tea","grandmaster_alchemy_charm","grandmaster_attack_charm","grandmaster_brewing_charm","grandmaster_cheesesmithing_charm","grandmaster_cooking_charm","grandmaster_crafting_charm","grandmaster_defense_charm","grandmaster_enhancing_charm","grandmaster_foraging_charm","grandmaster_intelligence_charm","grandmaster_magic_charm","grandmaster_melee_charm","grandmaster_milking_charm","grandmaster_ranged_charm","grandmaster_stamina_charm","grandmaster_tailoring_charm","grandmaster_woodcutting_charm","granite_bludgeon","green_guild_credit","green_key_fragment","green_tea_leaf","griffin_bulwark","griffin_bulwark_refined","griffin_chaps","griffin_leather","griffin_talon","griffin_tunic","grizzly_bear_fluff","grizzly_bear_shoes","guardian_aura","guild_token","gummy","guzzling_energy","guzzling_pouch","heal","holy_alembic","holy_boots","holy_brush","holy_buckler","holy_bulwark","holy_cheese","holy_chisel","holy_enhancer","holy_gauntlets","holy_hammer","holy_hatchet","holy_helmet","holy_mace","holy_milk","holy_needle","holy_plate_body","holy_plate_legs","holy_pot","holy_shears","holy_spatula","holy_spear","holy_sword","ice_spear","icy_cloth","icy_robe_bottoms","icy_robe_top","impale","infernal_battlestaff","infernal_ember","infinity_rune","insanity","intelligence_coffee","invincible","jackalope_antler","jackalope_staff","jade","jungle_essence","knights_aegis","knights_aegis_refined","knights_ingot","kraken_chaps","kraken_chaps_refined","kraken_fang","kraken_leather","kraken_tunic","kraken_tunic_refined","labyrinth_essence","labyrinth_refinement_chest","labyrinth_refinement_shard","labyrinth_token","large_artisans_crate","large_meteorite_cache","large_pouch","large_treasure_chest","liberica_coffee_bean","life_drain","linen_boots","linen_fabric","linen_gloves","linen_hat","linen_robe_bottoms","linen_robe_top","living_granite","log","lucky_coffee","lumber","lumberjacks_bottoms","lumberjacks_top","luna_robe_bottoms","luna_robe_top","luna_wing","maelstrom_plate_body","maelstrom_plate_body_refined","maelstrom_plate_legs","maelstrom_plate_legs_refined","maelstrom_plating","magic_coffee","magicians_cloth","magicians_hat","magicians_hat_refined","magnet","magnetic_gloves","magnifying_glass","maim","mana_spring","manticore_shield","manticore_sting","marine_chaps","marine_scale","marine_tunic","marksman_bracers","marksman_bracers_refined","marksman_brooch","marsberry","marsberry_cake","marsberry_donut","master_alchemy_charm","master_attack_charm","master_brewing_charm","master_cheesesmithing_charm","master_cooking_charm","master_crafting_charm","master_defense_charm","master_enhancing_charm","master_foraging_charm","master_intelligence_charm","master_magic_charm","master_melee_charm","master_milking_charm","master_ranged_charm","master_stamina_charm","master_tailoring_charm","master_woodcutting_charm","medium_artisans_crate","medium_meteorite_cache","medium_pouch","medium_treasure_chest","melee_coffee","milk","milking_essence","milking_tea","minor_heal","mirror_of_protection","mooberry","mooberry_cake","mooberry_donut","moolong_tea_leaf","moonstone","mutation_orb","mystic_aura","natures_veil","necklace_of_efficiency","necklace_of_speed","necklace_of_wisdom","orange","orange_gummy","orange_key_fragment","orange_yogurt","orions_belt","orions_belt_refined","orions_light","orions_shield","orions_shield_refined","orions_star","panda_fluff","panda_gloves","pathbreaker_boots","pathbreaker_boots_refined","pathbreaker_lodestone","pathfinder_boots","pathfinder_boots_refined","pathfinder_lodestone","pathseeker_boots","pathseeker_boots_refined","pathseeker_lodestone","peach","peach_gummy","peach_yogurt","pearl","penetrating_shot","penetrating_strike","pestilent_shot","philosophers_earrings","philosophers_mirror","philosophers_necklace","philosophers_ring","philosophers_stone","pincer_gloves","pirate_chest","pirate_chest_key","pirate_entry_key","pirate_essence","pirate_refinement_chest","pirate_refinement_shard","pirate_token","plum","plum_gummy","plum_yogurt","poke","polar_bear_fluff","polar_bear_shoes","popcorn","potato","power_rune","precision","prime_catalyst","processing_tea","provoke","puncture","purdoras_box_combat","purdoras_box_skilling","purity_rune","purple_guild_credit","purple_key_fragment","purpleheart_bow","purpleheart_crossbow","purpleheart_fire_staff","purpleheart_log","purpleheart_lumber","purpleheart_nature_staff","purpleheart_shield","purpleheart_water_staff","purples_gift","quick_aid","quick_shot","radiant_boots","radiant_fabric","radiant_fiber","radiant_gloves","radiant_hat","radiant_robe_bottoms","radiant_robe_top","rain_of_arrows","rainbow_alembic","rainbow_boots","rainbow_brush","rainbow_buckler","rainbow_bulwark","rainbow_cheese","rainbow_chisel","rainbow_enhancer","rainbow_gauntlets","rainbow_hammer","rainbow_hatchet","rainbow_helmet","rainbow_mace","rainbow_milk","rainbow_needle","rainbow_plate_body","rainbow_plate_legs","rainbow_pot","rainbow_shears","rainbow_spatula","rainbow_spear","rainbow_sword","ranged_coffee","ranger_necklace","red_culinary_hat","red_guild_credit","red_panda_fluff","red_tea_leaf","redwood_bow","redwood_crossbow","redwood_fire_staff","redwood_log","redwood_lumber","redwood_nature_staff","redwood_shield","redwood_water_staff","reforging_orb","regal_jewel","regal_sword","regal_sword_refined","rejuvenate","reptile_boots","reptile_bracers","reptile_chaps","reptile_hide","reptile_hood","reptile_leather","reptile_tunic","reshaping_orb","retribution","revenant_anima","revenant_chaps","revenant_tunic","revive","ring_of_armor","ring_of_critical_strike","ring_of_essence_find","ring_of_gathering","ring_of_rare_find","ring_of_regeneration","ring_of_resistance","rippling_trident","rippling_trident_refined","robusta_coffee_bean","rough_boots","rough_bracers","rough_chaps","rough_hide","rough_hood","rough_leather","rough_tunic","royal_cloth","royal_fire_robe_bottoms","royal_fire_robe_bottoms_refined","royal_fire_robe_top","royal_fire_robe_top_refined","royal_nature_robe_bottoms","royal_nature_robe_bottoms_refined","royal_nature_robe_top","royal_nature_robe_top_refined","royal_water_robe_bottoms","royal_water_robe_bottoms_refined","royal_water_robe_top","royal_water_robe_top_refined","scratch","seal_of_action_speed","seal_of_attack_speed","seal_of_cast_speed","seal_of_combat_drop","seal_of_critical_rate","seal_of_damage","seal_of_efficiency","seal_of_gathering","seal_of_gourmet","seal_of_processing","seal_of_rare_find","seal_of_wisdom","shard_of_protection","shield_bash","shoebill_feather","shoebill_shoes","sighted_bracers","silencing_shot","silk_boots","silk_fabric","silk_gloves","silk_hat","silk_robe_bottoms","silk_robe_top","silver_guild_credit","sinister_cape","sinister_cape_refined","sinister_chest","sinister_chest_key","sinister_entry_key","sinister_essence","sinister_refinement_chest","sinister_refinement_shard","sinister_token","slasher","smack","small_artisans_crate","small_meteorite_cache","small_pouch","small_treasure_chest","smasher","smoke_burst","snail_shell","snail_shell_helmet","snake_fang","snake_fang_dirk","sorcerer_boots","sorcerer_essence","sorcerers_sole","soul_fragment","soul_hunter_crossbow","spaceberry","spaceberry_cake","spaceberry_donut","spacia_coffee_bean","speed_aura","spike_shell","spiked_bulwark","stabber","stalactite_shard","stalactite_spear","stamina_coffee","star_fragment","star_fruit","star_fruit_gummy","star_fruit_yogurt","steady_shot","stone_key_fragment","strawberry","strawberry_cake","strawberry_donut","stunning_blow","sugar","sundering_crossbow","sundering_crossbow_refined","sundering_jewel","sunstone","super_alchemy_tea","super_attack_coffee","super_brewing_tea","super_cheesesmithing_tea","super_cooking_tea","super_crafting_tea","super_defense_coffee","super_enhancing_tea","super_foraging_tea","super_intelligence_coffee","super_magic_coffee","super_melee_coffee","super_milking_tea","super_ranged_coffee","super_stamina_coffee","super_tailoring_tea","super_woodcutting_tea","swamp_essence","sweep","swiftness_coffee","sylvan_aura","tailoring_essence","tailoring_tea","tailors_bottoms","tailors_top","talisman_belt","task_crystal","task_token","taunt","taurus_horn","taurus_slasher","taurus_slasher_refined","thread_of_expertise","tome_of_healing","tome_of_the_elements","toughness","toxic_pollen","trainee_alchemy_charm","trainee_attack_charm","trainee_brewing_charm","trainee_cheesesmithing_charm","trainee_cooking_charm","trainee_crafting_charm","trainee_defense_charm","trainee_enhancing_charm","trainee_foraging_charm","trainee_intelligence_charm","trainee_magic_charm","trainee_melee_charm","trainee_milking_charm","trainee_ranged_charm","trainee_stamina_charm","trainee_tailoring_charm","trainee_woodcutting_charm","treant_bark","treant_shield","turtle_shell","turtle_shell_body","turtle_shell_legs","twilight_essence","ultra_alchemy_tea","ultra_attack_coffee","ultra_brewing_tea","ultra_cheesesmithing_tea","ultra_cooking_tea","ultra_crafting_tea","ultra_defense_coffee","ultra_enhancing_tea","ultra_foraging_tea","ultra_intelligence_coffee","ultra_magic_coffee","ultra_melee_coffee","ultra_milking_tea","ultra_ranged_coffee","ultra_stamina_coffee","ultra_tailoring_tea","ultra_woodcutting_tea","umbral_boots","umbral_bracers","umbral_chaps","umbral_hide","umbral_hood","umbral_leather","umbral_tunic","vampire_fang","vampire_fang_dirk","vampiric_bow","vampirism","verdant_alembic","verdant_boots","verdant_brush","verdant_buckler","verdant_bulwark","verdant_cheese","verdant_chisel","verdant_enhancer","verdant_gauntlets","verdant_hammer","verdant_hatchet","verdant_helmet","verdant_mace","verdant_milk","verdant_needle","verdant_plate_body","verdant_plate_legs","verdant_pot","verdant_shears","verdant_spatula","verdant_spear","verdant_sword","vision_helmet","vision_shield","watchful_relic","water_strike","werewolf_claw","werewolf_slasher","wheat","white_guild_credit","white_key_fragment","wisdom_coffee","wisdom_tea","wizard_necklace","woodcutting_essence","woodcutting_tea","wooden_bow","wooden_crossbow","wooden_fire_staff","wooden_nature_staff","wooden_shield","wooden_water_staff","yogurt"]);
+const dropItemSpriteUrl = new URL("assets/game-items.svg", document.baseURI).href;
 
 function formatExpectedDropQuantity(value) {
     const number = Number(value);
@@ -7725,10 +7713,10 @@ function showBossTime(simResult) {
             newChildren.push(bossRow);
         }
     } else {
-        for (const boss of (0,_simulationResultTools__WEBPACK_IMPORTED_MODULE_21__.getZoneBossTimeStats)(simResult)) {
+        for (const boss of (0,_simulationResultTools__WEBPACK_IMPORTED_MODULE_20__.getZoneBossTimeStats)(simResult)) {
             let bossRow = createRow(
                 ["col-md-6", "col-md-6 text-end"],
-                [_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__[boss.name].name, boss.hours.toFixed(2) + "h(" + boss.percentage.toFixed(2) + "%)"]
+                [_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__[boss.name].name, boss.hours.toFixed(2) + "h(" + boss.percentage.toFixed(2) + "%)"]
             );
             bossRow.firstElementChild.setAttribute("data-i18n", "monsterNames." + boss.name);
             newChildren.push(bossRow);
@@ -7796,7 +7784,7 @@ function showDamageDone(simResult, playerToDisplay) {
         let resultAccordionButton = document.getElementById(
             "buttonSimulationResultDamageDoneAccordionEnemy" + enemyIndex
         );
-        let targetName = _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__[target].name;
+        let targetName = _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__[target].name;
         resultAccordionButton.innerHTML = "<b><span data-i18n=\"common:simulationResults.damageDone\">Damage Done</span> (" + "<span data-i18n=\"monsterNames." + target + "\">" + targetName + "</span>" + ")</b>";
 
         enemyIndex++;
@@ -7861,7 +7849,7 @@ function showDamageTaken(simResult, playerToDisplay) {
         let resultAccordionButton = document.getElementById(
             "buttonSimulationResultDamageTakenAccordionEnemy" + enemyIndex
         );
-        let sourceName = _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__[source].name;
+        let sourceName = _combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__[source].name;
         resultAccordionButton.innerHTML = "<b><span data-i18n=\"common:simulationResults.damageTaken\">Damage Taken</span> (" + "<span data-i18n=\"monsterNames." + source + "\">" + sourceName + "</span>" + ")</b>";
 
         enemyIndex++;
@@ -8333,14 +8321,14 @@ function collectSimulationPlayers(selectedPlayers, isLabyrinthMode = null) {
             if (!(isLabyrinthMode ?? (simLabyrinthToggle.checked || simAllLabyrinthsToggle.checked))) {
                 for (let i = 0; i < 3; i++) {
                     if (main_food[i] && i < player.combatDetails.combatStats.foodSlots) {
-                        let consumable = new _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_7__["default"](main_food[i], triggerMap[main_food[i]]);
+                        let consumable = new _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_6__["default"](main_food[i], triggerMap[main_food[i]]);
                         player.food[i] = consumable;
                     } else {
                         player.food[i] = null;
                     }
 
                     if (main_drinks[i] && i < player.combatDetails.combatStats.drinkSlots) {
-                        let consumable = new _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_7__["default"](main_drinks[i], triggerMap[main_drinks[i]]);
+                        let consumable = new _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_6__["default"](main_drinks[i], triggerMap[main_drinks[i]]);
                         player.drinks[i] = consumable;
                     } else {
                         player.drinks[i] = null;
@@ -8349,9 +8337,9 @@ function collectSimulationPlayers(selectedPlayers, isLabyrinthMode = null) {
             }
 
             for (let i = 0; i < 5; i++) {
-                if (main_abilities[i] && player.intelligenceLevel >= _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_12__[i + 1]) {
+                if (main_abilities[i] && player.intelligenceLevel >= _combatsimulator_data_abilitySlotsLevelRequirementList_json__WEBPACK_IMPORTED_MODULE_11__[i + 1]) {
                     let abilityLevelInput = document.getElementById("inputAbilityLevel_" + i);
-                    let ability = new _combatsimulator_ability_js__WEBPACK_IMPORTED_MODULE_6__["default"](main_abilities[i], Number(abilityLevelInput.value), triggerMap[main_abilities[i]]);
+                    let ability = new _combatsimulator_ability_js__WEBPACK_IMPORTED_MODULE_5__["default"](main_abilities[i], Number(abilityLevelInput.value), triggerMap[main_abilities[i]]);
                     player.abilities[i] = ability;
                 } else {
                     player.abilities[i] = null;
@@ -8510,7 +8498,7 @@ function startSimulation(selectedPlayers) {
         worker.onmessage = onWorkerMessage;
         worker.postMessage(workerMessage);
     } else if (simAllLabyrinthsToggle.checked) {
-        let gameLabyrinths = Object.values(_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_14__)
+        let gameLabyrinths = Object.values(_combatsimulator_data_combatMonsterDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
             .filter((monster) => monster.isLabyrinthMonster === true)
             .sort((a, b) => a.sortIndex - b.sortIndex);
 
@@ -8543,7 +8531,7 @@ function startSimulation(selectedPlayers) {
         let targetHrids = {};
 
         if (simAllZonesToggle.checked) {
-            Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
+            Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_12__)
                 .filter(a =>
                     a.type === "/action_types/combat" &&
                     a.category !== "/action_categories/combat/dungeons" &&
@@ -8554,7 +8542,7 @@ function startSimulation(selectedPlayers) {
         }
 
         if (simAllSoloToggle.checked) {
-            Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
+            Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_12__)
                 .filter(a =>
                     a.type === "/action_types/combat" &&
                     a.category !== "/action_categories/combat/dungeons" &&
@@ -8613,12 +8601,12 @@ function parsePlayerJson(playerJson, hrid) {
 
     for (const foodHrid of playerJson.food["/action_types/combat"]) {
         if (foodHrid.itemHrid === "") continue;
-        const food = new _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_7__["default"](foodHrid.itemHrid, triggerMap[foodHrid.itemHrid]);
+        const food = new _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_6__["default"](foodHrid.itemHrid, triggerMap[foodHrid.itemHrid]);
         playerData.food.push(food);
     }
     for (const drinkHrid of playerJson.drinks["/action_types/combat"]) {
         if (drinkHrid.itemHrid === "") continue;
-        const drink = new _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_7__["default"](drinkHrid.itemHrid, triggerMap[drinkHrid.itemHrid]);
+        const drink = new _combatsimulator_consumable_js__WEBPACK_IMPORTED_MODULE_6__["default"](drinkHrid.itemHrid, triggerMap[drinkHrid.itemHrid]);
         playerData.drinks.push(drink);
     }
     for (const ability of playerJson.abilities) {
@@ -8626,7 +8614,7 @@ function parsePlayerJson(playerJson, hrid) {
         const abilityLevel = Number(ability.level);
         const abilityHrid = ability.abilityHrid;
         if (abilityLevel > 0) {
-            const abilityObj = new _combatsimulator_ability_js__WEBPACK_IMPORTED_MODULE_6__["default"](abilityHrid, abilityLevel, triggerMap[abilityHrid]);
+            const abilityObj = new _combatsimulator_ability_js__WEBPACK_IMPORTED_MODULE_5__["default"](abilityHrid, abilityLevel, triggerMap[abilityHrid]);
             playerData.abilities.push(abilityObj);
         }
     }
@@ -8705,7 +8693,7 @@ document.getElementById("buttonUploadJSONSimulate").addEventListener("click", (e
                     let targetHrids = {};
 
                     if (simAllZonesToggle.checked) {
-                        Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
+                        Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_12__)
                             .filter(a =>
                                 a.type === "/action_types/combat" &&
                                 a.category !== "/action_categories/combat/dungeons" &&
@@ -9213,7 +9201,7 @@ function fixTriggerMap(triggerMap) {
             triggerMap[key] = [];
         }
         for (const trigger of triggerMap[key]) {
-            if (!_combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_10__[trigger.conditionHrid]) {
+            if (!_combatsimulator_data_combatTriggerConditionDetailMap_json__WEBPACK_IMPORTED_MODULE_9__[trigger.conditionHrid]) {
                 err = true;
                 break;
             }
@@ -9307,7 +9295,7 @@ function loadEquipmentSetIntoUI(equipmentSet) {
         }
         player.houseRooms = equipmentSet.houseRooms;
     } else {
-        let houseRooms = Object.values(_combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_5__);
+        let houseRooms = Object.values(_combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_4__);
         for (const room of Object.values(houseRooms)) {
             const field = document.querySelector('[data-house-hrid="' + room.hrid + '"]');
             field.value = '';
@@ -9327,7 +9315,7 @@ function loadEquipmentSetIntoUI(equipmentSet) {
             player.achievements[achievement] = field.checked;
         }
     } else {
-        let achievements = Object.values(_combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_19__);
+        let achievements = Object.values(_combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_18__);
         for (const detail of Object.values(achievements)) {
             const field = document.querySelector('[data-achievement-hrid="' + detail.hrid + '"]');
             field.checked = false;
@@ -9691,7 +9679,7 @@ function doSoloImport() {
         }
         player.houseRooms = importSet.houseRooms;
     } else {
-        let houseRooms = Object.values(_combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_5__);
+        let houseRooms = Object.values(_combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_4__);
         for (const room of Object.values(houseRooms)) {
             const field = document.querySelector('[data-house-hrid="' + room.hrid + '"]');
             field.value = '';
@@ -9711,7 +9699,7 @@ function doSoloImport() {
             player.achievements[achievement] = field.checked;
         }
     } else {
-        let achievements = Object.values(_combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_19__);
+        let achievements = Object.values(_combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_18__);
         for (const detail of Object.values(achievements)) {
             const field = document.querySelector('[data-achievement-hrid="' + detail.hrid + '"]');
             field.checked = false;
@@ -9894,7 +9882,7 @@ function updateNextPlayer(currentPlayerNumber) {
     }
 
     { // reset all houseRooms
-        let houseRooms = Object.values(_combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_5__);
+        let houseRooms = Object.values(_combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_4__);
         for (const room of Object.values(houseRooms)) {
             const field = document.querySelector('[data-house-hrid="' + room.hrid + '"]');
             field.value = '';
@@ -9914,7 +9902,7 @@ function updateNextPlayer(currentPlayerNumber) {
     }
 
     { // reset all achievements
-        let achievements = Object.values(_combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_19__);
+        let achievements = Object.values(_combatsimulator_data_achievementDetailMap_json__WEBPACK_IMPORTED_MODULE_18__);
         for (const detail of Object.values(achievements)) {
             const field = document.querySelector('[data-achievement-hrid="' + detail.hrid + '"]');
             field.checked = false;
@@ -10030,37 +10018,37 @@ async function fetchPrices() {
         window.prices["/items/coin"] = { "ask": 1, "bid": 1, "vendor": 1 };
 
         window.prices["/items/small_treasure_chest"] = {
-            "ask": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__["/items/small_treasure_chest"].map((item) => {
+            "ask": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__["/items/small_treasure_chest"].map((item) => {
                 return item.itemHrid in window.prices ? window.prices[item.itemHrid].ask * item.dropRate * (item.maxCount + item.minCount) / 2 : 0;
             }).reduce((a, b) => a + b, 0),
-            "bid": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__["/items/small_treasure_chest"].map((item) => {
+            "bid": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__["/items/small_treasure_chest"].map((item) => {
                 return item.itemHrid in window.prices ? window.prices[item.itemHrid].bid * item.dropRate * (item.maxCount + item.minCount) / 2 : 0;
             }).reduce((a, b) => a + b, 0),
-            "vendor": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__["/items/small_treasure_chest"].map((item) => {
+            "vendor": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__["/items/small_treasure_chest"].map((item) => {
                 return item.itemHrid in window.prices ? window.prices[item.itemHrid].vendor : 0;
             }).reduce((a, b) => a + b, 0),
         };
 
         window.prices["/items/medium_treasure_chest"] = {
-            "ask": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__["/items/medium_treasure_chest"].map((item) => {
+            "ask": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__["/items/medium_treasure_chest"].map((item) => {
                 return item.itemHrid in window.prices ? window.prices[item.itemHrid].ask * item.dropRate * (item.maxCount + item.minCount) / 2 : 0;
             }).reduce((a, b) => a + b, 0),
-            "bid": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__["/items/medium_treasure_chest"].map((item) => {
+            "bid": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__["/items/medium_treasure_chest"].map((item) => {
                 return item.itemHrid in window.prices ? window.prices[item.itemHrid].bid * item.dropRate * (item.maxCount + item.minCount) / 2 : 0;
             }).reduce((a, b) => a + b, 0),
-            "vendor": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__["/items/medium_treasure_chest"].map((item) => {
+            "vendor": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__["/items/medium_treasure_chest"].map((item) => {
                 return item.itemHrid in window.prices ? window.prices[item.itemHrid].vendor : 0;
             }).reduce((a, b) => a + b, 0),
         };
 
         window.prices["/items/large_treasure_chest"] = {
-            "ask": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__["/items/large_treasure_chest"].map((item) => {
+            "ask": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__["/items/large_treasure_chest"].map((item) => {
                 return item.itemHrid in window.prices ? window.prices[item.itemHrid].ask * item.dropRate * (item.maxCount + item.minCount) / 2 : 0;
             }).reduce((a, b) => a + b, 0),
-            "bid": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__["/items/large_treasure_chest"].map((item) => {
+            "bid": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__["/items/large_treasure_chest"].map((item) => {
                 return item.itemHrid in window.prices ? window.prices[item.itemHrid].bid * item.dropRate * (item.maxCount + item.minCount) / 2 : 0;
             }).reduce((a, b) => a + b, 0),
-            "vendor": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_17__["/items/large_treasure_chest"].map((item) => {
+            "vendor": _combatsimulator_data_openableLootDropMap_json__WEBPACK_IMPORTED_MODULE_16__["/items/large_treasure_chest"].map((item) => {
                 return item.itemHrid in window.prices ? window.prices[item.itemHrid].vendor : 0;
             }).reduce((a, b) => a + b, 0),
         };
@@ -10161,14 +10149,14 @@ function updateTable(tableId, item, price) {
 
 function initPatchNotes() {
     const patchNotesRows = document.getElementById("patchNotes");
-    for (const pn in _patchNote_json__WEBPACK_IMPORTED_MODULE_25__) {
+    for (const pn in _patchNote_json__WEBPACK_IMPORTED_MODULE_24__) {
         const patchNoteContainer = document.createElement("div");
         patchNotesRows.setAttribute('class', 'col-12 mb-4');
 
         const patchNoteElement = document.createElement("h6");
         patchNoteElement.innerHTML = pn;
         const patchNoteList = document.createElement("ul");
-        for (const note of _patchNote_json__WEBPACK_IMPORTED_MODULE_25__[pn]) {
+        for (const note of _patchNote_json__WEBPACK_IMPORTED_MODULE_24__[pn]) {
             const noteElement = document.createElement("li");
             noteElement.innerHTML = note;
             patchNoteList.appendChild(noteElement);
@@ -10437,12 +10425,12 @@ initPatchNotes();
 initExtraBuffSection();
 initHpMpVisualization();
 initCombatStatsPanel();
-(0,_simulationResultTools__WEBPACK_IMPORTED_MODULE_21__.initSimulationResultTools)({ capture: captureArchiveConfiguration, apply: applyArchiveConfiguration });
-(0,_talismanPoolUI__WEBPACK_IMPORTED_MODULE_23__.initTalismanPool)({
+(0,_simulationResultTools__WEBPACK_IMPORTED_MODULE_20__.initSimulationResultTools)({ capture: captureArchiveConfiguration, apply: applyArchiveConfiguration });
+(0,_talismanPoolUI__WEBPACK_IMPORTED_MODULE_22__.initTalismanPool)({
     getSnapshot: getTalismanPoolSnapshot,
-    modifierMap: _combatsimulator_data_talismanModifierDetailMap_json__WEBPACK_IMPORTED_MODULE_20__,
+    modifierMap: _combatsimulator_data_talismanModifierDetailMap_json__WEBPACK_IMPORTED_MODULE_19__,
     supportedStats: _combatsimulator_player_js__WEBPACK_IMPORTED_MODULE_1__["default"].combatEquipmentStats,
-    planetHrids: Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_13__)
+    planetHrids: Object.values(_combatsimulator_data_actionDetailMap_json__WEBPACK_IMPORTED_MODULE_12__)
         .filter((action) => action.type === "/action_types/combat"
             && action.category !== "/action_categories/combat/dungeons"
             && action.combatZoneInfo.fightInfo.randomSpawnInfo.maxSpawnCount > 1)

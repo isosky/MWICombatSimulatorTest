@@ -2,7 +2,6 @@ import Equipment from "./combatsimulator/equipment.js";
 import Player from "./combatsimulator/player.js";
 import abilityDetailMap from "./combatsimulator/data/abilityDetailMap.json";
 import itemDetailMap from "./combatsimulator/data/itemDetailMap.json";
-import dropItemIconNames from "./assets/drop-item-icons.json";
 import houseRoomDetailMap from "./combatsimulator/data/houseRoomDetailMap.json";
 import Ability from "./combatsimulator/ability.js";
 import Consumable from "./combatsimulator/consumable.js";
@@ -2843,8 +2842,8 @@ const dropCategoryIcons = {
     "/item_categories/equipment": "⚔️",
     "/item_categories/resource": "💎",
 };
-const dropItemIcons = new Set(dropItemIconNames);
-const dropItemSpriteUrl = new URL("assets/drop-items.svg", document.baseURI).href;
+const dropItemIcons = new Set(DROP_ITEM_ICON_NAMES);
+const dropItemSpriteUrl = new URL("assets/game-items.svg", document.baseURI).href;
 
 function formatExpectedDropQuantity(value) {
     const number = Number(value);
